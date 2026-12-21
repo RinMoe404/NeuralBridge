@@ -39,4 +39,5 @@
 - [贡献指南](../../CONTRIBUTING.zh-CN.md)
 - [安全策略](../../SECURITY.zh-CN.md)
 - [第三方声明](../../THIRD_PARTY_NOTICES.zh-CN.md)
+- [0.1.0 发布说明](release-notes-0.1.0.md)
 - [变更日志](../../CHANGELOG.zh-CN.md)

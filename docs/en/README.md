@@ -39,4 +39,5 @@ Documentation is maintained in complete English/Simplified Chinese pairs. Englis
 - [Contributing](../../CONTRIBUTING.md)
 - [Security policy](../../SECURITY.md)
 - [Third-party notices](../../THIRD_PARTY_NOTICES.md)
+- [Release notes 0.1.0](release-notes-0.1.0.md)
 - [Changelog](../../CHANGELOG.md)
