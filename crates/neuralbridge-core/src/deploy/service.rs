@@ -78,6 +78,15 @@ impl DeploymentService {
     pub fn rollback(&self, transaction_id: &str) -> Result<Transaction> {
         let transactions = TransactionService::new(self.paths.clone());
         let transaction = transactions.rollback(transaction_id)?;
+        if let Some(adapter) = crate::providers::adapter_for(&transaction.provider_id) {
+            let removed = adapter.cleanup_after_rollback(&transaction.game_root);
+            if !removed.is_empty() {
+                tracing::info!(
+                    "cleaned provider runtime artifacts after rollback: {}",
+                    removed.join(", ")
+                );
+            }
+        }
         let mut state = DeploymentState::load(&self.paths)?;
         state
             .deployments

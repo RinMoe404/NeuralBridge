@@ -5,6 +5,20 @@
 
 此处记录所有重要变更。版本遵循语义化版本。
 
+## [0.2.0] - 2026-12-21
+
+### 新增
+
+- `optiscaler-dlssnr` Provider（GPL-3.0 外部 OptiScaler 分支），支持代理、转发器、用户自备运行时与生成 `[DlssNr] Enabled=true` 配置。
+- `community-dlssnr-runtime-310916` 资源：用户自备、明确 SHA-256，永不下载或修补。
+- 社区生态目录条目：NR Nexus、DLSS5-Pytorch、Display Filter、DLSS Unlocked、openNR。
+- 双语社区生态与集成报告。
+- 社区 DLSS-NR 运行时健康 Doctor 检查；回滚清理空目录，Provider 清理删除 OptiScaler 日志。
+
+### 已验证
+
+- 在 RTX 4090 D 上使用 Cyberpunk 2077 与用户自备社区修补 310.9.16 运行时真实执行 DLSS 5 NR：`DlssNr.Enabled: true`、131 行 DLSS-NR 日志、平均 1.936 ms NR 耗时、17 文件事务部署与干净回滚。
+
 ## [0.1.1] - 2026-12-21
 
 ### 修复

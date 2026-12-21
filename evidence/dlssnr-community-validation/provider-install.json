@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "providers install",
+  "data": {
+    "installed": true,
+    "provider": {
+      "id": "optiscaler-dlssnr",
+      "name": "OptiScaler DLSS-NR",
+      "version": "0.2.0",
+      "installDir": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler-dlssnr\\0.2.0",
+      "installedAt": "2026-12-21T10:27:18.597777800Z",
+      "manifestSha256": "468c92e07565d10fddb04e4ff1592a53afeba03c3f8390d5e75de0e4be263931",
+      "resources": [
+        {
+          "id": "optiscaler-dlssnr",
+          "version": "0.2.0"
+        },
+        {
+          "id": "community-dlssnr-runtime-310916",
+          "version": "310.9.16"
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

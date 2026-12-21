@@ -20,6 +20,7 @@ The roadmap is evidence-driven. A phase is complete only when a real, reproducib
 - Version-isolated Providers: PresentMon, ReShade, OptiScaler; health checks and manifest drift.
 - Transactional deployment and rollback, crash recovery, deployment verification.
 - Real offline game loop on Cyberpunk 2077 with DLSS 4.5 SR/RR/FG via OptiScaler, including performance sampling, 4K captures and complete rollback.
+- Community DLSS 5 NR path validated on RTX 4090 D through `optiscaler-dlssnr` with a user-supplied patched runtime; unofficial, not redistributed (v0.2.0).
 - CLI, MCP (dynamic tools), GUI, bilingual docs and CI gates.
 
 The DLSS 5 NR portion of P1 remains blocked: NVIDIA's SDK is partner-only and official GPU support is RTX 50/RTX Spark. No leaked runtime will be used to bypass this.

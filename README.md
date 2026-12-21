@@ -18,17 +18,17 @@ DLSS 5 Neural Rendering is a new final-stage neural pass, not an upscaler. It us
 Therefore, on the validation machine (RTX 4090 D, Ada, SM 8.9):
 
 - Official DLSS 5 NR: **unsupported**; NeuralBridge reports this verdict with evidence instead of pretending otherwise.
-- Community-patched Ada runtimes exist, but they are unsigned derivatives of NVIDIA binaries. NeuralBridge will not download, patch or redistribute them.
-- The real game loop below was validated with DLSS 4.5 Super Resolution, Ray Reconstruction and Frame Generation through an injected OptiScaler runtime — genuine neural rendering on Ada, explicitly not DLSS 5 NR.
+- Community-patched Ada runtimes exist, but they are unsigned derivatives of NVIDIA binaries. NeuralBridge never downloads, patches or redistributes them; it can deploy a user-supplied copy with an explicit SHA-256 for offline validation.
+- The first game loop was validated with DLSS 4.5 Super Resolution, Ray Reconstruction and Frame Generation through OptiScaler. Later, DLSS 5 NR itself was executed on RTX 4090 D using a user-supplied community-patched 310.9.16 runtime through the OptiScaler DLSS-NR Provider (unofficial; not redistributed).
 
-## What works today (v0.1.1)
+## What works today (v0.2.0)
 
 | Phase | Capability | Status |
 |---|---|---|
 | P0 | Hardware detection, compatibility matrix, Steam/Epic/GOG scanning, PE-based render API and anti-cheat inspection, pinned resource store, i18n, CLI, MCP | **Complete** |
 | P1 | Version-isolated Provider framework, OptiScaler/ReShade/PresentMon adapters, transactional deployment, health checks, crash recovery, rollback | **Complete** |
 | P1 | Real offline-game closed loop | **Complete on Cyberpunk 2077** with DLSS 4.5 SR/RR/FG via OptiScaler; full deploy → run → capture → rollback evidence |
-| P1 | DLSS 5 NR game run | **Blocked by NVIDIA**: partner-only SDK and RTX 50-only support |
+| P1 | DLSS 5 NR game run | **Official support blocked; community path validated**: `optiscaler-dlssnr` runs a user-supplied patched runtime on RTX 4090 D (unofficial, not redistributed) |
 | P2 | PresentMon parser/runner, frame-time metrics, Windows capture, PSNR/SSIM comparison | **Implemented**; PresentMon live capture needs administrator or Performance Log Users (validation host was non-admin; OptiScaler frame-time logs were used instead) |
 | P2 | Automatic parameter search / optimization loop | **Not implemented**; no fake CLI or MCP tools exist for it |
 | P3 | Offline image/video NR, model conversion, quantization | **Not implemented**; licensed model entries and provenance policy are cataloged |
@@ -109,6 +109,7 @@ MCP tools are re-evaluated on every `tools/list` request. Deployment tools appea
 - Host: Windows 11 26H2 build 26300, AMD EPYC 4585PX, 63 GB RAM.
 - Game index: 75 Steam entries after filtering tools and community apps; anti-cheat titles are marked and permanently refused.
 - Closed loop: Cyberpunk 2077 (`steam:1091500`) with DLSS Transformer + Frame Generation + Path Tracing; OptiScaler injected as `dxgi.dll`.
+- DLSS 5 NR community validation: OptiScaler-DLSSNR 0.2.0 + user-supplied 310.9.16 patched runtime; log shows `DlssNr.Enabled: true` and `DLSS-NR cost` averaging 1.936 ms; transaction `c5877209…` rolled back and all 17 files removed.
 - Runtime evidence: NGX `EvaluateFeature` with DLSSD depth/velocity/output, `Upscaling done: true`, DLSSG `eOn`, observed 4.6–5.6 ms presents.
 - Measurement: 9,800 captured frame times over 51.5 s → 190.2 avg FPS, 5.26 ms average, 114.6 FPS 1% low.
 - Captures: two 3840×2160 frames, SSIM 0.9888 / PSNR 43.24 dB for consecutive injected frames; a no-injection baseline was captured after rollback.
@@ -136,6 +137,7 @@ Full evidence and limitations: [docs/en/performance-validation.md](docs/en/perfo
 - [MCP API](docs/en/mcp-api.md)
 - [Provider development](docs/en/provider-development.md)
 - [Security and licensing](docs/en/security-and-licensing.md)
+- [Community DLSS 5 NR ecosystem](docs/en/dlssnr-community.md)
 - [Performance validation](docs/en/performance-validation.md)
 - [Roadmap](docs/en/roadmap.md)
 - [Troubleshooting](docs/en/troubleshooting.md)

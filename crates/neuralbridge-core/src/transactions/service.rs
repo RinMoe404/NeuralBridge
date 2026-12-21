@@ -237,7 +237,12 @@ impl TransactionService {
             } else {
                 None
             };
-            let result = self.rollback_operation(&operation, &target, current.as_deref());
+            let result = self.rollback_operation(
+                &operation,
+                &target,
+                current.as_deref(),
+                &transaction.game_root,
+            );
             match result {
                 Ok(()) => {
                     transaction.operations[index].applied = false;
@@ -263,6 +268,7 @@ impl TransactionService {
         operation: &TransactionOperation,
         target: &Path,
         current: Option<&str>,
+        game_root: &Path,
     ) -> Result<()> {
         match operation.kind {
             FileOperationKind::Write => {
@@ -272,6 +278,7 @@ impl TransactionService {
                     }
                     std::fs::remove_file(target)
                         .map_err(|e| NbError::io(format!("delete {}", target.display()), e))?;
+                    prune_empty_parents(target.parent(), game_root);
                 }
                 Ok(())
             }
@@ -336,5 +343,21 @@ impl TransactionService {
             }
         }
         Ok(failures)
+    }
+}
+
+/// Remove directories created by a deployment once they become empty. Stops at
+/// the game root and never removes a non-empty directory.
+fn prune_empty_parents(mut current: Option<&Path>, game_root: &Path) {
+    let root = crate::util::path_guard::resolve_real_path(game_root)
+        .unwrap_or_else(|_| game_root.to_path_buf());
+    while let Some(directory) = current {
+        if directory == root || !directory.starts_with(&root) {
+            break;
+        }
+        if std::fs::remove_dir(directory).is_err() {
+            break;
+        }
+        current = directory.parent();
     }
 }

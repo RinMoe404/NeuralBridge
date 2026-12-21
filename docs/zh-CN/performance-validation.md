@@ -103,3 +103,7 @@ NeuralBridge 的 `quality compare` 会正确报告这些并非对齐的 A/B 测�
 6. 数值为单次运行观测，不是统计严格的基准；它们作为工程证据记录，而非营销声明。
 
 机器可读报告、事务清单、运行日志摘录与 GPUI 仪表盘截图提交于 `evidence/p0-validation/`。
+
+## 社区 DLSS 5 NR 验证（v0.2.0）
+
+在以上官方判定章节之后，又通过 `optiscaler-dlssnr` Provider、用户自备的社区修补 310.9.16 运行时（`a8a237a967469c455a84654932b513ab656fbaa1e0c44504b1e1bf0890f902b8`）与 OptiScaler-DLSSNR 0.2.0（`8eece7a4d7de6de5917f0c99ac60540b2d77022e7699bba717b0a6d9e1829bce`），在 RTX 4090 D 上实际执行了 DLSS 5 NR 本体。事务 `c5877209-7285-40c2-b626-9edcce4ee080` 部署 17 个文件；游戏日志显示 `DlssNr.Enabled: true`、131 行 DLSS-NR 日志、`DLSS-NR readback` 以及 7 次 `DLSS-NR cost` 采样，平均 1.936 ms（最小 1.54、最大 2.14）。采集三张 1024x768 窗口帧；标题画面叠加层显示约 385 FPS。回滚移除了全部 17 个文件，清理空目录与 `OptiScaler.log`。这是非官方社区路径，不改变 NVIDIA 官方仅 RTX 50 的判定与再分发限制。

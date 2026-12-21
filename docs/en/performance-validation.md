@@ -103,3 +103,7 @@ NeuralBridge's `quality compare` correctly reports that these are not aligned A/
 6. Values are single-run observations, not a statistically rigorous benchmark; they are recorded as engineering evidence, not marketing claims.
 
 Machine-readable reports, the transaction manifest, a runtime log excerpt and the GPUI dashboard screenshot are committed under `evidence/p0-validation/`.
+
+## Community DLSS 5 NR validation (v0.2.0)
+
+After the official-verdict sections above, DLSS 5 NR itself was executed on RTX 4090 D through the `optiscaler-dlssnr` Provider with a user-supplied community-patched 310.9.16 runtime (`a8a237a967469c455a84654932b513ab656fbaa1e0c44504b1e1bf0890f902b8`) and OptiScaler-DLSSNR 0.2.0 (`8eece7a4d7de6de5917f0c99ac60540b2d77022e7699bba717b0a6d9e1829bce`). Transaction `c5877209-7285-40c2-b626-9edcce4ee080` deployed 17 files; the game log shows `DlssNr.Enabled: true`, 131 DLSS-NR lines, `DLSS-NR readback` and seven `DLSS-NR cost` samples averaging 1.936 ms (min 1.54, max 2.14). Three 1024x768 window frames were captured; the title screen overlay showed about 385 FPS. Rollback removed all 17 files, pruned empty directories and cleaned `OptiScaler.log`. This is an unofficial community path; it does not change NVIDIA's official RTX 50-only verdict or the redistribution restrictions.

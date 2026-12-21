@@ -79,3 +79,5 @@ Report date: 2026-12-21. This is an engineering stage report, not a marketing re
 | Safety/licensing policy | Passed for distributed artifacts; no proprietary binaries in repo |
 
 The project is a real, usable 0.1.0 infrastructure release, not a finished P5 product. The next stage must begin with public/authorized DLSS 5 access or a lawful alternative model path.
+
+**Update after this report (v0.2.0):** DLSS 5 NR was subsequently executed on RTX 4090 D through the opt-in `optiscaler-dlssnr` Provider with a user-supplied community-patched 310.9.16 runtime. This is an unofficial community path and does not change NVIDIA's official RTX 50-only verdict. See `docs/en/dlssnr-community.md` and `docs/en/performance-validation.md`.

@@ -122,3 +122,78 @@ fn tools_do_not_claim_deployment() {
         .unwrap_err();
     assert_eq!(error.code(), crate::error::codes::DEPLOY_NO_FILES);
 }
+
+#[test]
+fn optiscaler_dlssnr_plan_requires_user_runtime_and_generates_nr_ini() {
+    let dir = tempfile::tempdir().unwrap();
+    let install_root = dir.path().join("install");
+    let tool = install_root.join("resources/optiscaler-dlssnr");
+    let runtime = install_root.join("resources/community-dlssnr-runtime-310916");
+    std::fs::create_dir_all(tool.join("OptiScaler")).unwrap();
+    std::fs::create_dir_all(&runtime).unwrap();
+    std::fs::write(tool.join("OptiScaler.dll"), b"scaler").unwrap();
+    std::fs::write(tool.join("nvngx.dll_dlssnr.dll"), b"forwarder").unwrap();
+    std::fs::write(
+        tool.join("OptiScaler.ini"),
+        b"[DlssNr]
+Enabled=auto
+
+[Upscalers]
+Dx12Upscaler=auto
+",
+    )
+    .unwrap();
+    std::fs::write(tool.join("OptiScaler/libxess.dll"), b"lib").unwrap();
+    std::fs::write(runtime.join("nvngx_dlssnr.dll"), b"runtime").unwrap();
+
+    let game_root = dir.path().join("game");
+    std::fs::create_dir_all(&game_root).unwrap();
+    std::fs::write(game_root.join("dxgi.dll"), b"existing").unwrap();
+    let mut game_info = game(&game_root);
+    game_info.dlss_files = vec!["bin/x64/nvngx_dlss.dll".into()];
+
+    let installation = ProviderInstallation {
+        id: "optiscaler-dlssnr".into(),
+        name: "OptiScaler DLSS-NR".into(),
+        version: "0.2.0".into(),
+        install_dir: install_root,
+        installed_at: Utc::now(),
+        manifest_sha256: "0".repeat(64),
+        resources: Vec::new(),
+    };
+    let adapter = adapter_for("optiscaler-dlssnr").unwrap();
+    let plan = adapter
+        .plan(&installation, &game_info, &Default::default())
+        .unwrap();
+    assert_eq!(plan.proxy_dll.as_deref(), Some("winmm.dll"));
+    assert!(plan.conflicts.is_empty());
+    assert!(
+        plan.operations
+            .iter()
+            .any(|operation| operation.relative_target == "nvngx_dlssnr.dll")
+    );
+    assert!(
+        plan.operations
+            .iter()
+            .any(|operation| operation.relative_target == "OptiScaler/libxess.dll")
+    );
+    let ini = plan
+        .operations
+        .iter()
+        .find(|operation| operation.relative_target == "OptiScaler.ini")
+        .unwrap()
+        .inline_content
+        .as_deref()
+        .unwrap();
+    assert!(ini.contains(
+        "[DlssNr]
+Enabled=true"
+    ));
+    assert!(ini.contains("Dx12Upscaler=dlss"));
+    assert!(
+        plan.warnings
+            .iter()
+            .any(|warning| warning.contains("community-patched"))
+    );
+    assert!(adapter.health(&installation).ok);
+}

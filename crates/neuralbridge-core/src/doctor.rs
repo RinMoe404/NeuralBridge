@@ -55,6 +55,7 @@ pub fn run(paths: &DataPaths) -> Result<DoctorReport> {
     let snapshot = hardware::load_snapshot(paths)?;
     checks.push(gpu_check(snapshot.as_ref()));
     checks.push(dlss5_check(snapshot.as_ref()));
+    checks.push(community_runtime_check(paths));
     checks.push(catalog_check());
     checks.push(providers_check(paths));
     checks.push(transaction_check(paths));
@@ -283,6 +284,39 @@ fn presentmon_check(paths: &DataPaths) -> DoctorCheck {
             status: CheckStatus::Warn,
             detail: "PresentMon not installed; run 'neuralbridge providers install presentmon'"
                 .into(),
+        },
+    }
+}
+
+fn community_runtime_check(paths: &DataPaths) -> DoctorCheck {
+    let state = ProviderState::load(paths).unwrap_or_else(|_| ProviderState::empty());
+    let Some(installed) = state.find("optiscaler-dlssnr") else {
+        return DoctorCheck {
+            id: "community_nr".into(),
+            label_key: "doctor.check.communityNr".into(),
+            status: CheckStatus::Ok,
+            detail: "no community DLSS-NR runtime installed".into(),
+        };
+    };
+    let healthy = ProviderManager::new(paths.clone())
+        .health("optiscaler-dlssnr")
+        .map(|health| health.ok)
+        .unwrap_or(false);
+    DoctorCheck {
+        id: "community_nr".into(),
+        label_key: "doctor.check.communityNr".into(),
+        status: if healthy {
+            CheckStatus::Warn
+        } else {
+            CheckStatus::Fail
+        },
+        detail: if healthy {
+            format!(
+                "OptiScaler DLSS-NR {} with user-supplied runtime is healthy; unofficial community path, NVIDIA license restricts modification and redistribution",
+                installed.version
+            )
+        } else {
+            "OptiScaler DLSS-NR is installed but health checks failed".to_string()
         },
     }
 }

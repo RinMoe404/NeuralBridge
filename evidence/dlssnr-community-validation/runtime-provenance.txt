@@ -1,0 +1,8 @@
+User-supplied runtime: nvngx_dlssnr.dll
+Source: local file extracted from D:/Users/LingMoe404/Downloads/Compressed/DLSSNR-DLL-Options.zip
+Package option: Community-Patched-310.9.16-RTX20-RTX30-RTX40-Series
+Size: 276162560
+SHA-256: a8a237a967469c455a84654932b513ab656fbaa1e0c44504b1e1bf0890f902b8
+Version: 310.9.16.0 (NVIDIA DLSSNR - DVS PRODUCTION)
+Authenticode: NotSigned (community compatibility patch; derivative of NVIDIA runtime)
+Policy: user-supplied only; NeuralBridge does not download, patch or redistribute this file.

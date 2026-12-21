@@ -5,6 +5,20 @@
 
 All notable changes are documented here. Versions use Semantic Versioning.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- `optiscaler-dlssnr` Provider (GPL-3.0 external OptiScaler fork) with proxy, forwarder, user-supplied runtime and generated `[DlssNr] Enabled=true` configuration.
+- `community-dlssnr-runtime-310916` resource: user-supplied, explicit SHA-256, never downloaded or patched.
+- Community ecosystem catalog entries: NR Nexus, DLSS5-Pytorch, Display Filter, DLSS Unlocked, openNR.
+- Bilingual community ecosystem and integration report.
+- Doctor checks for community DLSS-NR runtime health; rollback prunes empty directories and Provider cleanup removes OptiScaler logs.
+
+### Verified
+
+- Real DLSS 5 NR execution on RTX 4090 D with Cyberpunk 2077 and a user-supplied community-patched 310.9.16 runtime: `DlssNr.Enabled: true`, 131 DLSS-NR log lines, 1.936 ms average NR cost, 17-file transactional deploy and clean rollback.
+
 ## [0.1.1] - 2026-12-21
 
 ### Fixed

@@ -31,7 +31,7 @@
 
 | 功能 | RTX 4090 D 判定 | 要求 | 说明 |
 |---|---|---|---|
-| `dlss5_nr` | **不受支持** | RTX 50/RTX Spark、驱动 ≥ 616.64、合作伙伴 SDK | NVIDIA 表示 RTX 40 支持已计划但无日期。社区 Ada 补丁非官方、未签名且受法律约束。 |
+| `dlss5_nr` | **官方不受支持** | RTX 50/RTX Spark、驱动 ≥ 616.64、合作伙伴 SDK | NVIDIA 表示 RTX 40 支持已计划但无日期。社区修补运行时可在 RTX 20/30/40 上运行 NR；NeuralBridge 已在 4090 D 上用用户自备运行时验证（非官方、不再分发）。 |
 | `dlss4_sr` | **受支持** | RTX 20 系列及以上 | Transformer 超分辨率；在受支持 GPU 上可与 DLSS 5 并行。 |
 | `dlss3_fg` | **受支持** | RTX 40 系列及以上，驱动 ≥ 537.42 | Ada 上 2x 帧生成。 |
 | `dlaa` | **受支持** | RTX 20 系列及以上 | 原生分辨率 DLSS。 |
@@ -48,13 +48,13 @@
 | PresentMon | 2.6.1 | MIT | 兼容 | 无 | ETW 采集需要管理员或 Performance Log Users。 |
 | ReShade | 6.9.1 | BSD-3-Clause | 兼容 | 未声明 | 未签名完整 add-on 版本；仅安装/健康检查。 |
 | OptiScaler | 0.9.5 | GPL-3.0 外部 | 兼容 | DLL + INI 代理计划 | 原版 OptiScaler 不提供 DLSS 5 NR。 |
-| OptiScaler DLSS-NR | 0.2.0 | GPL-3.0 外部 | 归档可安装；NR 运行时用户自备 | 未接入默认部署 Provider | 需要 `nvngx_dlssnr.dll`；Ada 需要未签名跨代运行时。 |
+| OptiScaler DLSS-NR | 0.2.0 | GPL-3.0 外部 | 配合用户自备运行时兼容 | DLL + 转发器 + 运行时 + INI 代理计划 | **已集成并在 RTX 4090 D 上验证**（使用社区修补运行时；非官方）。 |
 
 ## 观测到的游戏目标
 
 | 游戏 | ID | 引擎 / API | 反作弊 | DLSS 文件 | 部署 |
 |---|---|---|---|---|---|
-| Cyberpunk 2077 | `steam:1091500` | 自研 REDengine / DX12 | 未检测到 | 10 | 已验证闭环；OptiScaler 代理注入到 `Cyberpunk2077.exe` 旁 |
+| Cyberpunk 2077 | `steam:1091500` | 自研 REDengine / DX12 | 未检测到 | 10 | 已验证 DLSS 4.5 与社区 DLSS 5 NR（用户自备运行时）闭环并干净回滚 |
 | Phasmophobia | `steam:739630` | Unity / DX11 | 未检测到 | 0 | 仅扫描；无 DLSS/超分输入，无法有意义的 NR |
 | Counter-Strike 2 | `steam:730` | 自研 / 未知 | VAC（已知表） | 0 | 永久拒绝 |
 | Apex Legends | `steam:1172470` | 自研 / DX12 | Easy Anti-Cheat（已知表） | 0 | 永久拒绝 |
@@ -65,7 +65,7 @@
 
 ## “不受支持”意味着什么
 
-- 该功能不在官方平台契约中提供。NeuralBridge 不会通过修补驱动、修补二进制或替换泄露运行时来改变判定。
+- 该功能不在官方平台契约中提供。NeuralBridge 不会修补驱动或二进制。用户可通过显式选择的 `optiscaler-dlssnr` Provider 部署自备社区修补运行时；官方判定仍为不受支持。
 - 游戏仍可在 Ada 上使用 DLSS 4.5 SR/RR/FG；这些是独立功能且真正受支持。
 - 如果 NVIDIA 后续发布官方 RTX 40 DLSS 5 支持，必须同时更新功能规则、证据 URL、测试与本矩阵。
 - “未知”意味着无法识别 GPU 或驱动，而不是功能可用。除非提供证据，Agent 必须将其视为阻塞项。

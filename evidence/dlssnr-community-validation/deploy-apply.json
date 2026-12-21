@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "deploy apply",
+  "data": {
+    "deployment": {
+      "transactionId": "c5877209-7285-40c2-b626-9edcce4ee080",
+      "gameId": "steam:1091500",
+      "gameName": "Cyberpunk 2077",
+      "gameRoot": "e:\\gaming platforms\\steam\\steamapps/common\\Cyberpunk 2077\\bin\\x64",
+      "providerId": "optiscaler-dlssnr",
+      "providerVersion": "0.2.0",
+      "appliedAt": "2026-12-21T10:27:38.928943200Z",
+      "files": [
+        {
+          "relativePath": "dxgi.dll",
+          "sha256": "8f526752d82c9cba99bf747a216a8caccd59a585d9ed0e217a8d47ab3c7c4998",
+          "size": 25872384
+        },
+        {
+          "relativePath": "nvngx.dll_dlssnr.dll",
+          "sha256": "17cf51d25d142d0be15fcac945cc928c37849a1cb61011cb9c742d72df86647c",
+          "size": 114688
+        },
+        {
+          "relativePath": "nvngx_dlssnr.dll",
+          "sha256": "a8a237a967469c455a84654932b513ab656fbaa1e0c44504b1e1bf0890f902b8",
+          "size": 276162560
+        },
+        {
+          "relativePath": "OptiScaler/amd_fidelityfx_framegeneration_dx12.dll",
+          "sha256": "02297beedd285e822d3a64f314cf00faf378dcec0edc47ff0c4dd71b3a8c2f18",
+          "size": 40085776
+        },
+        {
+          "relativePath": "OptiScaler/amd_fidelityfx_loader_dx12.dll",
+          "sha256": "e2d85aa05a9bd9ed8b38935fdf5199372cca6f74c12015143bb6f945ee1608aa",
+          "size": 26376
+        },
+        {
+          "relativePath": "OptiScaler/amd_fidelityfx_upscaler_dx12.dll",
+          "sha256": "d0dcccc74a43c44ba435b7a369b456e0970d8a4464e4bd683119b374f2c9fb46",
+          "size": 28761864
+        },
+        {
+          "relativePath": "OptiScaler/amd_fidelityfx_vk.dll",
+          "sha256": "a1624cc4238fef046f30c4d80ce3f47be63fc5f5373f49e3ee9edb9960f54c78",
+          "size": 9332432
+        },
+        {
+          "relativePath": "OptiScaler/D3D12_OptiScaler/D3D12Core.dll",
+          "sha256": "07d286c306f8117321422affd9e6388c12d0fb4be1c7fc689d9e899324feeb24",
+          "size": 3351064
+        },
+        {
+          "relativePath": "OptiScaler/libxell.dll",
+          "sha256": "d2030dcd694fda8f2ec7e044b13e6db8f0b56d4ba9113a5efad334e3f3ded8c7",
+          "size": 415368
+        },
+        {
+          "relativePath": "OptiScaler/libxess.dll",
+          "sha256": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7",
+          "size": 77795704
+        },
+        {
+          "relativePath": "OptiScaler/libxess_dx11.dll",
+          "sha256": "c7cfe86f0c9d94e4fb3696d3cd5035e2bbb6a8b1b0572f8b7395a4cdfd0c625e",
+          "size": 156016
+        },
+        {
+          "relativePath": "OptiScaler/libxess_fg.dll",
+          "sha256": "ec5e0c65e075570c6ede72618bb666d0be0c2e10b2ea9762c0fe8cb8e375ab27",
+          "size": 22957432
+        },
+        {
+          "relativePath": "Licenses/DirectX_LICENSE.txt",
+          "sha256": "5239850894610071566f7ecee0b751fde43c862032d92b99d7d0f596b3433ebd",
+          "size": 13147
+        },
+        {
+          "relativePath": "Licenses/FidelityFX_v2_LICENSE.md",
+          "sha256": "f0da09d71ad5c82759a179e774535d4a829e5c96c49294167c1152402b2cb400",
+          "size": 61784
+        },
+        {
+          "relativePath": "Licenses/RenoDX_ATTRIBUTION.txt",
+          "sha256": "1d2f2b2f8cf5c9acfe2eaaa2d2c22face87bd19f7df85453079a28e7123ae727",
+          "size": 2976
+        },
+        {
+          "relativePath": "Licenses/XeSS_LICENSE.txt",
+          "sha256": "784be42c39a4a4d03cf85d88e15e59d75828fca773ce45b8dbfffbd7eaf208df",
+          "size": 4194
+        },
+        {
+          "relativePath": "OptiScaler.ini",
+          "sha256": "d14ce00b7282232fb492c857e55a0064b3808d078404aa0aec8f5f78fd7e3474",
+          "size": 54459
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

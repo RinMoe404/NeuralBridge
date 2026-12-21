@@ -20,6 +20,7 @@
 - 版本隔离 Provider：PresentMon、ReShade、OptiScaler；健康检查与清单漂移。
 - 事务化部署与回滚、崩溃恢复、部署校验。
 - Cyberpunk 2077 上真实离线游戏闭环：通过 OptiScaler 运行 DLSS 4.5 SR/RR/FG，含性能采样、4K 采集与完整回滚。
+- 通过 `optiscaler-dlssnr` 与用户自备修补运行时，在 RTX 4090 D 上验证社区 DLSS 5 NR 路径；非官方、不再分发（v0.2.0）。
 - CLI、MCP（动态工具）、GUI、双语文档与 CI 门禁。
 
 P1 的 DLSS 5 NR 部分仍被阻塞：NVIDIA SDK 仅面向合作伙伴，官方 GPU 支持为 RTX 50/RTX Spark。不会使用泄露运行时绕过。

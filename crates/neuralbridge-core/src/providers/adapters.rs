@@ -4,9 +4,14 @@ use std::path::{Path, PathBuf};
 use crate::deploy::{DeploymentPlan, DeploymentRequest, FileOperationKind, PlannedOperation};
 use crate::error::{NbError, Result, codes};
 use crate::games::GameInfo;
-use crate::providers::{HealthCheck, ProviderHealth, ProviderInstallation};
+use crate::providers::{ProviderHealth, ProviderInstallation};
 use crate::resources::InstalledResource;
 use crate::util::sha256_file;
+
+use super::fs_util::{
+    binary_health, check, cleanup_optiscaler_log, copy_tree, file_name, find_named, not_a_deployer,
+    render_ini,
+};
 
 pub trait ProviderAdapter: Send + Sync {
     fn install(&self, install_dir: &Path, resources: &[InstalledResource]) -> Result<()>;
@@ -17,11 +22,17 @@ pub trait ProviderAdapter: Send + Sync {
         game: &GameInfo,
         request: &DeploymentRequest,
     ) -> Result<DeploymentPlan>;
+
+    /// Remove Provider-owned diagnostic artifacts after a successful rollback.
+    fn cleanup_after_rollback(&self, _game_root: &Path) -> Vec<String> {
+        Vec::new()
+    }
 }
 
 pub fn adapter_for(id: &str) -> Option<&'static dyn ProviderAdapter> {
     match id {
         "optiscaler" => Some(&OPTISCALER),
+        "optiscaler-dlssnr" => Some(&super::dlssnr_adapter::OPTISCALER_DLSSNR),
         "presentmon" => Some(&PRESENTMON),
         "reshade" => Some(&RESHADE),
         _ => None,
@@ -278,6 +289,9 @@ impl ProviderAdapter for OptiScalerAdapter {
             warnings,
         })
     }
+    fn cleanup_after_rollback(&self, game_root: &Path) -> Vec<String> {
+        cleanup_optiscaler_log(game_root)
+    }
 }
 
 fn install_resources(install_dir: &Path, resources: &[InstalledResource]) -> Result<()> {
@@ -286,113 +300,4 @@ fn install_resources(install_dir: &Path, resources: &[InstalledResource]) -> Res
         copy_tree(&resource.content_dir, &target)?;
     }
     Ok(())
-}
-
-fn copy_tree(source: &Path, target: &Path) -> Result<()> {
-    std::fs::create_dir_all(target)
-        .map_err(|e| NbError::io(format!("create {}", target.display()), e))?;
-    for entry in walkdir::WalkDir::new(source)
-        .follow_links(false)
-        .into_iter()
-        .flatten()
-    {
-        let path = entry.path();
-        if entry.file_type().is_symlink() {
-            continue;
-        }
-        let relative = path.strip_prefix(source).unwrap_or(path);
-        let destination = target.join(relative);
-        if entry.file_type().is_dir() {
-            std::fs::create_dir_all(&destination)
-                .map_err(|e| NbError::io(format!("create {}", destination.display()), e))?;
-        } else if entry.file_type().is_file() {
-            if let Some(parent) = destination.parent() {
-                std::fs::create_dir_all(parent)
-                    .map_err(|e| NbError::io(format!("create {}", parent.display()), e))?;
-            }
-            std::fs::copy(path, &destination)
-                .map_err(|e| NbError::io(format!("copy {}", destination.display()), e))?;
-        }
-    }
-    Ok(())
-}
-
-fn find_named(root: &Path, predicate: impl Fn(&str) -> bool) -> Option<PathBuf> {
-    walkdir::WalkDir::new(root)
-        .follow_links(false)
-        .into_iter()
-        .flatten()
-        .find(|entry| entry.file_type().is_file() && predicate(file_name(entry.path())))
-        .map(|entry| entry.into_path())
-}
-
-fn file_name(path: &Path) -> &str {
-    path.file_name()
-        .and_then(|name| name.to_str())
-        .unwrap_or_default()
-}
-
-fn check(name: &str, path: Option<&Path>, expected: &str) -> HealthCheck {
-    HealthCheck {
-        name: name.to_string(),
-        ok: path.is_some(),
-        detail: match path {
-            Some(path) => path.display().to_string(),
-            None => format!("missing {expected}"),
-        },
-    }
-}
-
-fn binary_health(
-    id: &str,
-    version: &str,
-    root: &Path,
-    check_name: &str,
-    predicate: impl Fn(&Path) -> bool,
-) -> ProviderHealth {
-    let found = walkdir::WalkDir::new(root)
-        .follow_links(false)
-        .into_iter()
-        .flatten()
-        .find(|entry| entry.file_type().is_file() && predicate(entry.path()))
-        .map(|entry| entry.into_path());
-    let check = HealthCheck {
-        name: check_name.to_string(),
-        ok: found.is_some(),
-        detail: found
-            .map(|path| path.display().to_string())
-            .unwrap_or_else(|| "expected executable not found".to_string()),
-    };
-    ProviderHealth {
-        provider_id: id.to_string(),
-        version: version.to_string(),
-        ok: check.ok,
-        checks: vec![check],
-    }
-}
-
-fn not_a_deployer(id: &str) -> NbError {
-    NbError::new(
-        codes::DEPLOY_NO_FILES,
-        format!("provider {id} does not deploy files into games"),
-    )
-    .with_detail("provider", id)
-}
-
-fn render_ini(settings: &BTreeMap<String, String>) -> String {
-    let mut sections: BTreeMap<&str, Vec<(&str, &str)>> = BTreeMap::new();
-    for (key, value) in settings {
-        let (section, name) = key.split_once('.').unwrap_or(("OptiScaler", key));
-        sections.entry(section).or_default().push((name, value));
-    }
-    let mut text = String::from(
-        "; Generated by NeuralBridge. Upstream OptiScaler defaults are preserved unless overridden.\n",
-    );
-    for (section, entries) in sections {
-        text.push_str(&format!("\n[{section}]\n"));
-        for (name, value) in entries {
-            text.push_str(&format!("{name}={value}\n"));
-        }
-    }
-    text
 }

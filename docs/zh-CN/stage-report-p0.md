@@ -79,3 +79,5 @@
 | 安全/许可证策略 | 分发工件通过；仓库无专有二进制 |
 
 项目是真实可用的 0.1.0 基础设施发布，而不是完成的 P5 产品。下一阶段必须以公开/授权的 DLSS 5 访问或合法替代模型路径开始。
+
+**本报告之后的更新（v0.2.0）：** 随后通过显式选择的 `optiscaler-dlssnr` Provider 与用户自备社区修补 310.9.16 运行时，在 RTX 4090 D 上实际执行了 DLSS 5 NR。这是非官方社区路径，不改变 NVIDIA 官方仅 RTX 50 的判定。见 `docs/zh-CN/dlssnr-community.md` 与 `docs/zh-CN/performance-validation.md`。

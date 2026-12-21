@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "providers health",
+  "data": {
+    "reports": [
+      {
+        "providerId": "optiscaler-dlssnr",
+        "version": "0.2.0",
+        "ok": true,
+        "checks": [
+          {
+            "name": "mainLibrary",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler-dlssnr\\0.2.0\\resources\\optiscaler-dlssnr\\OptiScaler.dll"
+          },
+          {
+            "name": "forwarder",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler-dlssnr\\0.2.0\\resources\\optiscaler-dlssnr\\nvngx.dll_dlssnr.dll"
+          },
+          {
+            "name": "baseConfig",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler-dlssnr\\0.2.0\\resources\\optiscaler-dlssnr\\OptiScaler.ini"
+          },
+          {
+            "name": "userRuntime",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler-dlssnr\\0.2.0\\resources\\community-dlssnr-runtime-310916\\nvngx_dlssnr.dll"
+          },
+          {
+            "name": "manifest",
+            "ok": true,
+            "detail": "manifest hash matches"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

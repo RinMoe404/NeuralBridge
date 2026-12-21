@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1",
+  "id": "optiscaler-dlssnr",
+  "name": "OptiScaler DLSS-NR",
+  "version": "0.2.0",
+  "kind": "injector",
+  "homepage": "https://github.com/Dagherbou/OptiScaler_DLSSNR",
+  "description": {
+    "en": "OptiScaler fork that adds a DLSS Neural Rendering pass after the game's upscaler. The NVIDIA NR runtime is user-supplied and never downloaded or patched by NeuralBridge.",
+    "zhCN": "在游戏超分之后增加 DLSS 神经渲染通道的 OptiScaler 分支。NVIDIA NR 运行时由用户自备，NeuralBridge 不下载也不修补。"
+  },
+  "license": {
+    "spdx": "GPL-3.0",
+    "url": "https://github.com/Dagherbou/OptiScaler_DLSSNR/blob/master/LICENSE",
+    "bundlePolicy": "externalTool",
+    "notes": {
+      "en": "External GPL-3.0 tool. It excludes nvngx_dlssnr.dll. On RTX 20/30/40 the runtime is an unsigned community-patched derivative of NVIDIA binaries; NVIDIA's SDK license restricts modification and NeuralBridge does not redistribute it.",
+      "zhCN": "外部 GPL-3.0 工具，不包含 nvngx_dlssnr.dll。RTX 20/30/40 上运行的是 NVIDIA 二进制的未签名社区修补衍生物；NVIDIA SDK 许可证限制修改，NeuralBridge 不再分发。"
+    }
+  },
+  "capabilities": ["install", "deploy", "health", "diagnose", "rollback"],
+  "supportedApis": ["dx11", "dx12", "vulkan"],
+  "supportedArchitectures": ["turing", "ampere", "ada", "blackwell"],
+  "requiresNvidiaRuntime": true,
+  "resources": [
+    {
+      "id": "optiscaler-dlssnr",
+      "version": "0.2.0"
+    },
+    {
+      "id": "community-dlssnr-runtime-310916",
+      "version": "310.9.16"
+    }
+  ],
+  "notes": {
+    "en": "Requires a game that already uses DLSS so depth and motion vectors can be intercepted. RTX 50 can use the signed runtime; RTX 20/30/40 requires a user-supplied community patch. Unofficial and offline single-player only; never use with anti-cheat.",
+    "zhCN": "需要游戏本身已使用 DLSS 才能拦截深度与运动矢量。RTX 50 可使用签名运行时；RTX 20/30/40 需要用户自备社区补丁。非官方功能，仅限离线单人游戏，绝不能用于反作弊游戏。"
+  }
+}

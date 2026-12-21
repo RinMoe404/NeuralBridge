@@ -5,6 +5,9 @@
 //! never gain executable capabilities without a compiled adapter.
 
 mod adapters;
+mod dlssnr_adapter;
+mod dlssnr_support;
+mod fs_util;
 mod manager;
 #[cfg(test)]
 mod tests;
@@ -192,6 +195,10 @@ impl ProviderManifest {
             include_str!(concat!(
                 env!("CARGO_MANIFEST_DIR"),
                 "/../../providers/optiscaler.json"
+            )),
+            include_str!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../providers/optiscaler-dlssnr.json"
             )),
             include_str!(concat!(
                 env!("CARGO_MANIFEST_DIR"),

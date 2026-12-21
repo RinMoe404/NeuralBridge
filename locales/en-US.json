@@ -518,6 +518,7 @@
     "doctor.check.transactions": "Transactions",
     "doctor.check.presentmon": "PresentMon",
     "doctor.check.catalog": "Resource catalog",
+    "doctor.check.communityNr": "Community DLSS-NR runtime",
     "doctor.status.ok": "OK",
     "doctor.status.warn": "WARN",
     "doctor.status.fail": "FAIL",

@@ -1,0 +1,9 @@
+{
+  "log_lines": 2189,
+  "dlss_nr_related_lines": 131,
+  "nr_cost_samples": 7,
+  "nr_cost_avg_ms": 1.936,
+  "nr_cost_min_ms": 1.54,
+  "nr_cost_p95_ms": 2.13,
+  "nr_cost_max_ms": 2.14
+}

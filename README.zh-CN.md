@@ -18,17 +18,17 @@ DLSS 5 神经渲染是新增的最终阶段神经渲染通道，而不是超分�
 因此，在验证机（RTX 4090 D，Ada，SM 8.9）上：
 
 - 官方 DLSS 5 NR：**不受支持**；NeuralBridge 会给出带证据的判定，而不是假装可用。
-- 社区存在 Ada 修补运行时，但它们是 NVIDIA 二进制的未签名衍生物。NeuralBridge 不会下载、修补或再分发它们。
-- 下述真实游戏闭环使用注入式 OptiScaler 运行时验证了 DLSS 4.5 超分辨率、光线重建与帧生成——这是 Ada 上真实的神经渲染，但明确不是 DLSS 5 NR。
+- 社区存在 Ada 修补运行时，但它们是 NVIDIA 二进制的未签名衍生物。NeuralBridge 永不下载、修补或再分发它们；可在提供明确 SHA-256 的前提下部署用户自备副本用于离线验证。
+- 首个游戏闭环使用 OptiScaler 验证了 DLSS 4.5 超分辨率、光线重建与帧生成。随后通过 OptiScaler DLSS-NR Provider，在 RTX 4090 D 上使用用户自备的社区修补 310.9.16 运行时实际执行了 DLSS 5 NR 本体（非官方；不再分发）。
 
-## 当前可用能力（v0.1.1）
+## 当前可用能力（v0.2.0）
 
 | 阶段 | 能力 | 状态 |
 |---|---|---|
 | P0 | 硬件检测、兼容矩阵、Steam/Epic/GOG 扫描、PE 渲染 API 与反作弊识别、固定校验资源库、i18n、CLI、MCP | **已完成** |
 | P1 | 版本隔离 Provider 框架、OptiScaler/ReShade/PresentMon 适配器、事务化部署、健康检查、崩溃恢复、回滚 | **已完成** |
 | P1 | 真实离线游戏闭环 | **已在 Cyberpunk 2077 完成**：通过 OptiScaler 运行 DLSS 4.5 SR/RR/FG，含部署 → 运行 → 采集 → 回滚完整证据 |
-| P1 | DLSS 5 NR 游戏运行 | **受 NVIDIA 客观阻塞**：partner-only SDK 且仅支持 RTX 50 |
+| P1 | DLSS 5 NR 游戏运行 | **官方支持受阻；社区路径已验证**：`optiscaler-dlssnr` 在 RTX 4090 D 上运行用户自备修补运行时（非官方、不再分发） |
 | P2 | PresentMon 解析/运行器、帧时间指标、Windows 采集、PSNR/SSIM 对比 | **已实现**；PresentMon 实时采集需要管理员或 Performance Log Users（验证主机非管理员，改用 OptiScaler 帧时间日志） |
 | P2 | 自动参数搜索 / 优化闭环 | **未实现**；不提供虚假的 CLI 或 MCP 工具 |
 | P3 | 离线图片/视频神经渲染、模型转换、量化 | **未实现**；已收录合规模型条目与来源策略 |
@@ -109,6 +109,7 @@ MCP 工具在每次 `tools/list` 时重新评估。只有在游戏索引存在�
 - 主机：Windows 11 26H2 build 26300，AMD EPYC 4585PX，63 GB RAM。
 - 游戏索引：过滤工具与社区应用后共 75 个 Steam 条目；反作弊标题会被标记并永久拒绝部署。
 - 闭环：Cyberpunk 2077（`steam:1091500`），DLSS Transformer + 帧生成 + 路径追踪；OptiScaler 以 `dxgi.dll` 注入。
+- DLSS 5 NR 社区验证：OptiScaler-DLSSNR 0.2.0 + 用户自备 310.9.16 修补运行时；日志显示 `DlssNr.Enabled: true`，`DLSS-NR cost` 平均 1.936 ms；事务 `c5877209…` 已回滚并移除全部 17 个文件。
 - 运行证据：NGX `EvaluateFeature` 包含 DLSSD 深度/速度/输出，`Upscaling done: true`，DLSSG `eOn`，观测呈现帧时间 4.6–5.6 ms。
 - 测量：51.5 秒内采集 9,800 帧时间 → 平均 190.2 FPS、平均 5.26 ms、1% Low 114.6 FPS。
 - 采集：两张 3840×2160 帧；注入态连续帧 SSIM 0.9888 / PSNR 43.24 dB；回滚后采集了无注入基线。
@@ -136,6 +137,7 @@ MCP 工具在每次 `tools/list` 时重新评估。只有在游戏索引存在�
 - [MCP API](docs/zh-CN/mcp-api.md)
 - [Provider 开发](docs/zh-CN/provider-development.md)
 - [安全与许可证](docs/zh-CN/security-and-licensing.md)
+- [社区 DLSS 5 NR 生态](docs/zh-CN/dlssnr-community.md)
 - [性能验证](docs/zh-CN/performance-validation.md)
 - [路线图](docs/zh-CN/roadmap.md)
 - [故障排查](docs/zh-CN/troubleshooting.md)

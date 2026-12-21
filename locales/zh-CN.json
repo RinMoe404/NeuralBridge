@@ -518,6 +518,7 @@
     "doctor.check.transactions": "事务",
     "doctor.check.presentmon": "PresentMon",
     "doctor.check.catalog": "资源目录",
+    "doctor.check.communityNr": "社区 DLSS-NR 运行时",
     "doctor.status.ok": "正常",
     "doctor.status.warn": "警告",
     "doctor.status.fail": "失败",

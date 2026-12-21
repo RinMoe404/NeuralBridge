@@ -12,7 +12,7 @@ fn version_is_printed() {
         .arg("--version")
         .assert()
         .success()
-        .stdout(predicate::str::contains("NeuralBridge 0.1.1"));
+        .stdout(predicate::str::contains("NeuralBridge 0.2.0"));
 }
 
 #[test]

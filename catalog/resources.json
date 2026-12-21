@@ -37,7 +37,13 @@
       "compatibility": {
         "architectures": [],
         "minDriver": null,
-        "apis": ["dx9", "dx11", "dx12", "vulkan", "opengl"],
+        "apis": [
+          "dx9",
+          "dx11",
+          "dx12",
+          "vulkan",
+          "opengl"
+        ],
         "requiresNvidiaRuntime": false,
         "notes": {
           "en": "Vendor-neutral ETW tracing. Live capture normally needs administrator rights or Performance Log Users membership.",
@@ -45,7 +51,11 @@
         }
       },
       "dependencies": [],
-      "tags": ["benchmark", "etw", "frame-time"],
+      "tags": [
+        "benchmark",
+        "etw",
+        "frame-time"
+      ],
       "installPolicy": "download",
       "requirements": []
     },
@@ -84,7 +94,13 @@
       "compatibility": {
         "architectures": [],
         "minDriver": null,
-        "apis": ["dx9", "dx11", "dx12", "vulkan", "opengl"],
+        "apis": [
+          "dx9",
+          "dx11",
+          "dx12",
+          "vulkan",
+          "opengl"
+        ],
         "requiresNvidiaRuntime": false,
         "notes": {
           "en": "The add-on API requires the unsigned ReShade build with full add-on support. Do not use in anti-cheat protected games.",
@@ -92,7 +108,11 @@
         }
       },
       "dependencies": [],
-      "tags": ["injector", "addon-host", "dxgi"],
+      "tags": [
+        "injector",
+        "addon-host",
+        "dxgi"
+      ],
       "installPolicy": "download",
       "requirements": []
     },
@@ -129,9 +149,18 @@
         "releaseTag": "v0.9.5"
       },
       "compatibility": {
-        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
         "minDriver": null,
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": false,
         "notes": {
           "en": "DLSS inputs/outputs require an NVIDIA RTX GPU and a game that already exposes an upscaler. Canonical OptiScaler does not provide DLSS 5 NR.",
@@ -139,9 +168,15 @@
         }
       },
       "dependencies": [],
-      "tags": ["upscaler", "frame-generation", "injector"],
+      "tags": [
+        "upscaler",
+        "frame-generation",
+        "injector"
+      ],
       "installPolicy": "download",
-      "requirements": ["DX11/DX12/Vulkan game with an existing upscaler input"]
+      "requirements": [
+        "DX11/DX12/Vulkan game with an existing upscaler input"
+      ]
     },
     {
       "id": "optiscaler-dlssnr",
@@ -151,8 +186,8 @@
       "providerId": "optiscaler-dlssnr",
       "homepage": "https://github.com/Dagherbou/OptiScaler_DLSSNR",
       "description": {
-        "en": "OptiScaler fork that adds a neural-rendering pass around the upscaler. The NVIDIA NR runtime is not included and must be supplied by the user.",
-        "zhCN": "在超分辨率流程之上增加神经渲染通道的 OptiScaler 分支。NVIDIA NR 运行时不在包内，必须由用户自行提供。"
+        "en": "OptiScaler fork adding a neural-rendering pass over the upscaler output. Requires a user-supplied nvngx_dlssnr.dll; the runtime is not included or downloadable.",
+        "zhCN": "在超分输出之上增加神经渲染通道的 OptiScaler 分支。需要用户自备 nvngx_dlssnr.dll；运行时不在包内，也不可自动下载。"
       },
       "license": {
         "spdx": "GPL-3.0",
@@ -176,19 +211,38 @@
         "releaseTag": "v0.2.0-dlssnr"
       },
       "compatibility": {
-        "architectures": ["blackwell", "ada"],
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
         "minDriver": "616.56",
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
-          "en": "Blackwell uses the NVIDIA-signed runtime when available. RTX 20/30/40 requires an unsigned cross-generation runtime that is not officially supported and is outside NeuralBridge's automatic download policy.",
-          "zhCN": "Blackwell 在可用时使用 NVIDIA 签名运行时。RTX 20/30/40 需要未签名的跨代运行时，该路径不受官方支持，且不在 NeuralBridge 的自动下载策略范围内。"
+          "en": "RTX 50 can use the NVIDIA-signed runtime. RTX 20/30/40 require an unsigned community-patched runtime supplied by the user; NeuralBridge never downloads or redistributes it.",
+          "zhCN": "RTX 50 可使用 NVIDIA 签名运行时。RTX 20/30/40 需要用户自备的未签名社区修补运行时；NeuralBridge 永不下载或再分发它。"
         }
       },
-      "dependencies": ["optiscaler"],
-      "tags": ["neural-rendering", "dlssnr", "injector"],
+      "dependencies": [
+        "optiscaler"
+      ],
+      "tags": [
+        "neural-rendering",
+        "dlssnr",
+        "injector"
+      ],
       "installPolicy": "download",
-      "requirements": ["User-supplied nvngx_dlssnr.dll from an authorized source", "NVIDIA RTX GPU", "Offline game only"]
+      "requirements": [
+        "User-supplied nvngx_dlssnr.dll from an authorized source",
+        "NVIDIA RTX GPU",
+        "Offline game only"
+      ]
     },
     {
       "id": "dlss5-feeder",
@@ -223,19 +277,37 @@
         "releaseTag": "v2.0.0"
       },
       "compatibility": {
-        "architectures": ["blackwell", "ada"],
+        "architectures": [
+          "blackwell",
+          "ada"
+        ],
         "minDriver": "616.56",
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "Provides depth/motion only. It performs no neural rendering by itself and cannot make an unsupported GPU official.",
           "zhCN": "仅提供深度/运动输入。它本身不执行神经渲染，也不能让不受支持的 GPU 变成官方支持。"
         }
       },
-      "dependencies": ["reshade-setup"],
-      "tags": ["neural-rendering", "reshade-addon", "depth", "motion-vectors"],
+      "dependencies": [
+        "reshade-setup"
+      ],
+      "tags": [
+        "neural-rendering",
+        "reshade-addon",
+        "depth",
+        "motion-vectors"
+      ],
       "installPolicy": "download",
-      "requirements": ["ReShade with full add-on support", "User-supplied NR runtime", "Offline game only"]
+      "requirements": [
+        "ReShade with full add-on support",
+        "User-supplied NR runtime",
+        "Offline game only"
+      ]
     },
     {
       "id": "renodx-cp2077",
@@ -272,17 +344,27 @@
       "compatibility": {
         "architectures": [],
         "minDriver": null,
-        "apis": ["dx12"],
+        "apis": [
+          "dx12"
+        ],
         "requiresNvidiaRuntime": false,
         "notes": {
           "en": "HDR tone mapping is vendor-neutral; in-game settings are managed through ReShade.",
           "zhCN": "HDR 色调映射与厂商无关；游戏内设置通过 ReShade 管理。"
         }
       },
-      "dependencies": ["reshade-setup"],
-      "tags": ["reshade-addon", "hdr", "cyberpunk-2077"],
+      "dependencies": [
+        "reshade-setup"
+      ],
+      "tags": [
+        "reshade-addon",
+        "hdr",
+        "cyberpunk-2077"
+      ],
       "installPolicy": "download",
-      "requirements": ["ReShade with full add-on support"]
+      "requirements": [
+        "ReShade with full add-on support"
+      ]
     },
     {
       "id": "renodx-dlssfix",
@@ -317,19 +399,37 @@
         "releaseTag": "snapshot"
       },
       "compatibility": {
-        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
         "minDriver": null,
-        "apis": ["dx12", "vulkan"],
+        "apis": [
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "Requires the game's own DLSS/Streamline runtimes. Useful for compatibility, not for adding DLSS 5 NR.",
           "zhCN": "需要游戏自带的 DLSS/Streamline 运行时。用于兼容性修复，而不是添加 DLSS 5 神经渲染。"
         }
       },
-      "dependencies": ["reshade-setup"],
-      "tags": ["reshade-addon", "streamline", "ngx", "compatibility"],
+      "dependencies": [
+        "reshade-setup"
+      ],
+      "tags": [
+        "reshade-addon",
+        "streamline",
+        "ngx",
+        "compatibility"
+      ],
       "installPolicy": "download",
-      "requirements": ["ReShade with full add-on support", "Game with DLSS or Streamline"]
+      "requirements": [
+        "ReShade with full add-on support",
+        "Game with DLSS or Streamline"
+      ]
     },
     {
       "id": "libjxl-tools",
@@ -374,7 +474,11 @@
         }
       },
       "dependencies": [],
-      "tags": ["quality", "ssimulacra2", "butteraugli"],
+      "tags": [
+        "quality",
+        "ssimulacra2",
+        "butteraugli"
+      ],
       "installPolicy": "download",
       "requirements": []
     },
@@ -411,9 +515,18 @@
         "releaseTag": "v310.9.16"
       },
       "compatibility": {
-        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
         "minDriver": null,
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "DLSS 4.5 Super Resolution runs on RTX 20 Series and newer; Frame Generation requires RTX 40 or newer; Multi Frame Generation requires RTX 50.",
@@ -421,9 +534,17 @@
         }
       },
       "dependencies": [],
-      "tags": ["sdk", "dlss", "official", "proprietary"],
+      "tags": [
+        "sdk",
+        "dlss",
+        "official",
+        "proprietary"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["Accept NVIDIA RTX SDK license", "Use only with an authorized application"]
+      "requirements": [
+        "Accept NVIDIA RTX SDK license",
+        "Use only with an authorized application"
+      ]
     },
     {
       "id": "nvidia-streamline-sdk",
@@ -458,9 +579,18 @@
         "releaseTag": "v2.14.16"
       },
       "compatibility": {
-        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
         "minDriver": null,
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "DLSS 5 NR integration is partner-only; the public SDK does not contain the plugin implementation.",
@@ -468,9 +598,16 @@
         }
       },
       "dependencies": [],
-      "tags": ["sdk", "streamline", "official", "proprietary-binaries"],
+      "tags": [
+        "sdk",
+        "streamline",
+        "official",
+        "proprietary-binaries"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["NVIDIA partner access for DLSS 5 NR"]
+      "requirements": [
+        "NVIDIA partner access for DLSS 5 NR"
+      ]
     },
     {
       "id": "nvidia-sl-dlss-nr",
@@ -505,19 +642,33 @@
         "releaseTag": null
       },
       "compatibility": {
-        "architectures": ["blackwell"],
+        "architectures": [
+          "blackwell"
+        ],
         "minDriver": "616.64",
-        "apis": ["dx12"],
+        "apis": [
+          "dx12"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "Official support is RTX 50 Series and RTX Spark only as of 2026-12-21.",
           "zhCN": "截至 2026-12-21，官方仅支持 RTX 50 系列与 RTX Spark。"
         }
       },
-      "dependencies": ["nvidia-streamline-sdk"],
-      "tags": ["neural-rendering", "dlss5", "streamline", "proprietary"],
+      "dependencies": [
+        "nvidia-streamline-sdk"
+      ],
+      "tags": [
+        "neural-rendering",
+        "dlss5",
+        "streamline",
+        "proprietary"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["Authorized NVIDIA partner SDK", "RTX 50 Series or RTX Spark"]
+      "requirements": [
+        "Authorized NVIDIA partner SDK",
+        "RTX 50 Series or RTX Spark"
+      ]
     },
     {
       "id": "community-dlssnr-runtime",
@@ -552,9 +703,18 @@
         "releaseTag": null
       },
       "compatibility": {
-        "architectures": ["blackwell", "ada", "ampere", "turing"],
+        "architectures": [
+          "blackwell",
+          "ada",
+          "ampere",
+          "turing"
+        ],
         "minDriver": "616.56",
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "Official-signed runtime is Blackwell-only in practice. Ada/Ampere/Turing require an unsigned cross-generation build that is unofficial and legally risky.",
@@ -562,9 +722,18 @@
         }
       },
       "dependencies": [],
-      "tags": ["neural-rendering", "community", "proprietary", "user-supplied"],
+      "tags": [
+        "neural-rendering",
+        "community",
+        "proprietary",
+        "user-supplied"
+      ],
       "installPolicy": "userSupplied",
-      "requirements": ["User-owned authorized copy", "Explicit SHA-256", "No redistribution"]
+      "requirements": [
+        "User-owned authorized copy",
+        "Explicit SHA-256",
+        "No redistribution"
+      ]
     },
     {
       "id": "open-dlss-nr",
@@ -599,9 +768,14 @@
         "releaseTag": null
       },
       "compatibility": {
-        "architectures": ["ada", "blackwell"],
+        "architectures": [
+          "ada",
+          "blackwell"
+        ],
         "minDriver": null,
-        "apis": ["vulkan"],
+        "apis": [
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": false,
         "notes": {
           "en": "Research inference path for offline image/video experiments; not a game injector.",
@@ -609,9 +783,18 @@
         }
       },
       "dependencies": [],
-      "tags": ["open-source", "reimplementation", "vulkan", "research"],
+      "tags": [
+        "open-source",
+        "reimplementation",
+        "vulkan",
+        "research"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["Ada or newer GPU", "Vulkan cooperative matrix", "User-supplied weights"]
+      "requirements": [
+        "Ada or newer GPU",
+        "Vulkan cooperative matrix",
+        "User-supplied weights"
+      ]
     },
     {
       "id": "dlssnr-pytorch",
@@ -646,7 +829,11 @@
         "releaseTag": null
       },
       "compatibility": {
-        "architectures": ["ada", "blackwell", "ampere"],
+        "architectures": [
+          "ada",
+          "blackwell",
+          "ampere"
+        ],
         "minDriver": null,
         "apis": [],
         "requiresNvidiaRuntime": false,
@@ -656,9 +843,17 @@
         }
       },
       "dependencies": [],
-      "tags": ["open-source", "pytorch", "research", "weight-extraction"],
+      "tags": [
+        "open-source",
+        "pytorch",
+        "research",
+        "weight-extraction"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["Python 3", "User-owned NVIDIA runtime for weight extraction"]
+      "requirements": [
+        "Python 3",
+        "User-owned NVIDIA runtime for weight extraction"
+      ]
     },
     {
       "id": "three-dlss-nr",
@@ -695,7 +890,9 @@
       "compatibility": {
         "architectures": [],
         "minDriver": null,
-        "apis": ["webgpu"],
+        "apis": [
+          "webgpu"
+        ],
         "requiresNvidiaRuntime": false,
         "notes": {
           "en": "Browser research path. The demo requires WebGPU and a 1280x720 internal cap.",
@@ -703,9 +900,17 @@
         }
       },
       "dependencies": [],
-      "tags": ["threejs", "webgpu", "research", "synthetic-weights"],
+      "tags": [
+        "threejs",
+        "webgpu",
+        "research",
+        "synthetic-weights"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["three.js r180+", "WebGPU"]
+      "requirements": [
+        "three.js r180+",
+        "WebGPU"
+      ]
     },
     {
       "id": "optiscaler-f5",
@@ -740,19 +945,426 @@
         "releaseTag": "v0.1.43"
       },
       "compatibility": {
-        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
         "minDriver": "616.56",
-        "apis": ["dx11", "dx12", "vulkan"],
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
         "requiresNvidiaRuntime": true,
         "notes": {
           "en": "Requires an NR runtime; cross-generation builds are unsigned and unofficial.",
           "zhCN": "需要 NR 运行时；跨代构建未签名且非官方。"
         }
       },
-      "dependencies": ["optiscaler"],
-      "tags": ["neural-rendering", "multipass", "unverified-weights"],
+      "dependencies": [
+        "optiscaler"
+      ],
+      "tags": [
+        "neural-rendering",
+        "multipass",
+        "unverified-weights"
+      ],
       "installPolicy": "metadataOnly",
-      "requirements": ["Manual license review", "User-supplied runtime and weights"]
+      "requirements": [
+        "Manual license review",
+        "User-supplied runtime and weights"
+      ]
+    },
+    {
+      "id": "community-dlssnr-runtime-310916",
+      "name": "Community DLSS-NR Runtime 310.9.16 (RTX 20/30/40)",
+      "kind": "runtime",
+      "version": "310.9.16",
+      "providerId": "optiscaler-dlssnr",
+      "homepage": "https://github.com/optiscaler/OptiScaler",
+      "description": {
+        "en": "User-supplied unsigned community-patched nvngx_dlssnr.dll for RTX 20/30/40 (nominal version 310.9.16). Not an NVIDIA-published artifact.",
+        "zhCN": "面向 RTX 20/30/40 的用户自备未签名社区修补 nvngx_dlssnr.dll（名义版本 310.9.16）。它不是 NVIDIA 发布的工件。"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "NVIDIA proprietary runtime derivative; unsigned community patch",
+        "url": "https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Unsigned modified derivative of NVIDIA's DLSS-NR runtime. NVIDIA's RTX SDK license prohibits reverse engineering, bypassing technical limitations and standalone redistribution. NeuralBridge only stores and deploys a user-supplied copy with an explicit SHA-256.",
+          "zhCN": "NVIDIA DLSS-NR 运行时的未签名修改衍生物。NVIDIA RTX SDK 许可证禁止逆向工程、绕过技术限制与独立再分发。NeuralBridge 仅存储并部署带有明确 SHA-256 的用户自备副本。"
+        }
+      },
+      "source": {
+        "kind": "local",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": null,
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada"
+        ],
+        "minDriver": "616.56",
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Community compatibility patch intended for RTX 20/30/40. Output quality and stability depend on GPU, driver and game.",
+          "zhCN": "面向 RTX 20/30/40 的社区兼容补丁。实际画质与稳定性取决于 GPU、驱动与游戏。"
+        }
+      },
+      "dependencies": [],
+      "tags": [
+        "neural-rendering",
+        "dlssnr",
+        "community",
+        "patched",
+        "proprietary",
+        "user-supplied"
+      ],
+      "installPolicy": "userSupplied",
+      "requirements": [
+        "User-owned copy with explicit SHA-256",
+        "RTX 20/30/40 GPU",
+        "Offline game only",
+        "Accept NVIDIA license risk"
+      ]
+    },
+    {
+      "id": "nr-nexus",
+      "name": "NR Nexus",
+      "kind": "tool",
+      "version": "1.8.0",
+      "providerId": null,
+      "homepage": "https://github.com/williamstosh/DLSS5-NR-Nexus",
+      "description": {
+        "en": "ReShade add-on with up to four chained DLSS-NR passes over the upscaler output. Releases bundle community-modified NVIDIA runtimes and are not redistributable.",
+        "zhCN": "在超分输出上最多链式执行四层 DLSS-NR 的 ReShade add-on。发布包捆绑社区修改的 NVIDIA 运行时，不可再分发。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT (source only; NVIDIA artifacts excluded)",
+        "url": "https://github.com/williamstosh/DLSS5-NR-Nexus/blob/main/LICENSE",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Source is MIT with a third-party copyright notice; releases contain a community-modified NR DLL and NVIDIA runtimes that the MIT license does not cover.",
+          "zhCN": "源码为 MIT 但版权声明为第三方；发布包包含 MIT 不覆盖的社区修改 NR DLL 与 NVIDIA 运行时。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/williamstosh/DLSS5-NR-Nexus",
+        "releaseTag": "v1.8.0"
+      },
+      "compatibility": {
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
+        "minDriver": null,
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Community runtime required; RTX 50 uses signed runtime, RTX 20/30/40 requires unsigned patched runtime.",
+          "zhCN": "需要社区运行时；RTX 50 使用签名运行时，RTX 20/30/40 需要未签名修补运行时。"
+        }
+      },
+      "dependencies": [
+        "reshade-setup"
+      ],
+      "tags": [
+        "neural-rendering",
+        "reshade-addon",
+        "multipass",
+        "bundled-proprietary"
+      ],
+      "installPolicy": "metadataOnly",
+      "requirements": [
+        "ReShade with full add-on support",
+        "User-supplied runtime",
+        "Manual license review"
+      ]
+    },
+    {
+      "id": "dlss5-pytorch",
+      "name": "DLSS5-Pytorch",
+      "kind": "model",
+      "version": "2026-11-06",
+      "providerId": null,
+      "homepage": "https://github.com/DylanWaken/DLSS5-Pytorch",
+      "description": {
+        "en": "PyTorch reimplementation with differentiable network, FP16/FP8 inference and FP32/BF16 training research. Ships extracted NVIDIA-derived checkpoints via Git LFS; those weights are not redistributable by NeuralBridge.",
+        "zhCN": "PyTorch 重实现，含可微网络、FP16/FP8 推理与 FP32/BF16 训练研究。通过 Git LFS 分发提取自 NVIDIA 的检查点；NeuralBridge 不再分发这些权重。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT code; extracted weights are NVIDIA derivatives",
+        "url": "https://github.com/DylanWaken/DLSS5-Pytorch/blob/main/LICENSE",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Code is MIT. Checkpoints (legacy71/small31, FP8/FP16) are extracted weights and have no license grant from NVIDIA.",
+          "zhCN": "代码为 MIT。检查点（legacy71/small31、FP8/FP16）是提取权重，NVIDIA 未授予许可。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/DylanWaken/DLSS5-Pytorch",
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": [
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
+        "minDriver": null,
+        "apis": [],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "FP16 on SM80+, FP8 on SM89+; training is research-only and not validated on RTX 40 by the author.",
+          "zhCN": "FP16 需 SM80+，FP8 需 SM89+；训练为研究性质，作者未在 RTX 40 上验证。"
+        }
+      },
+      "dependencies": [],
+      "tags": [
+        "model",
+        "pytorch",
+        "research",
+        "extracted-weights",
+        "training"
+      ],
+      "installPolicy": "metadataOnly",
+      "requirements": [
+        "PyTorch",
+        "User-supplied weights with provenance",
+        "Not a verified LoRA trainer"
+      ]
+    },
+    {
+      "id": "display-filter",
+      "name": "Display Filter",
+      "kind": "tool",
+      "version": "0.6.0-preview",
+      "providerId": null,
+      "homepage": "https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass",
+      "description": {
+        "en": "Standalone Windows Graphics Capture / Desktop Duplication overlay applying multi-pass DLSS-NR to a window or screen with HDR output. GPL-3.0; releases may bundle NVIDIA-derived models and are metadata-only here.",
+        "zhCN": "独立 Windows Graphics Capture / Desktop Duplication 叠加层，对窗口或屏幕应用多 Pass DLSS-NR 并支持 HDR 输出。GPL-3.0；发布包可能包含 NVIDIA 衍生物，此处仅元数据。"
+      },
+      "license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0",
+        "url": "https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": false,
+        "bundlePolicy": "externalTool",
+        "notes": {
+          "en": "GPL-3.0 tool; release payload model provenance requires review and is not auto-downloaded.",
+          "zhCN": "GPL-3.0 工具；发布负载的模型来源需审查，不自动下载。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass",
+        "releaseTag": "display-filter-v0.6.0-preview"
+      },
+      "compatibility": {
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
+        "minDriver": "616.56",
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Requires user-supplied NR runtime; overlay capture is not game injection.",
+          "zhCN": "需要用户自备 NR 运行时；叠加采集不是游戏注入。"
+        }
+      },
+      "dependencies": [],
+      "tags": [
+        "media",
+        "overlay",
+        "neural-rendering",
+        "external-tool",
+        "gpl"
+      ],
+      "installPolicy": "metadataOnly",
+      "requirements": [
+        "User-supplied NR runtime",
+        "Manual license review",
+        "Protected/DRM content cannot be captured"
+      ]
+    },
+    {
+      "id": "dlss-unlocked",
+      "name": "DLSS Unlocked",
+      "kind": "tool",
+      "version": "NR-v0.10.16",
+      "providerId": null,
+      "homepage": "https://github.com/ShyVortex/dlss-unlocked",
+      "description": {
+        "en": "Installer/bundle combining OptiScaler-NR-PreSR-MFG, DLSS unlock components and patched runtimes. Bundles NVIDIA and third-party binaries; not auto-downloaded or redistributed.",
+        "zhCN": "整合 OptiScaler-NR-PreSR-MFG、DLSS 解锁组件与修补运行时的安装包。捆绑 NVIDIA 与第三方二进制；不自动下载也不再分发。"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "MIT repo license with conflicting binary notices",
+        "url": "https://github.com/ShyVortex/dlss-unlocked/blob/main/LICENSE",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Release bundles include a patched nvngx_dlssnr.dll and NVIDIA Streamline binaries; binary notices conflict with the repository MIT text.",
+          "zhCN": "发布包包含修补的 nvngx_dlssnr.dll 与 NVIDIA Streamline 二进制；二进制声明与仓库 MIT 文本冲突。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/ShyVortex/dlss-unlocked",
+        "releaseTag": "NR-v0.10.16"
+      },
+      "compatibility": {
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada",
+          "blackwell"
+        ],
+        "minDriver": "616.56",
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Community unlock includes RTX 20/30/40 MFG and NR paths; unofficial.",
+          "zhCN": "社区解锁包含 RTX 20/30/40 MFG 与 NR 路径；非官方。"
+        }
+      },
+      "dependencies": [],
+      "tags": [
+        "bundle",
+        "hardware-unlock",
+        "mfG-unlock",
+        "bundled-proprietary"
+      ],
+      "installPolicy": "metadataOnly",
+      "requirements": [
+        "Manual license review",
+        "Offline single-player only"
+      ]
+    },
+    {
+      "id": "open-nr",
+      "name": "openNR Compatibility Runtime Builder",
+      "kind": "runtime",
+      "version": "2026-10-16",
+      "providerId": null,
+      "homepage": "https://github.com/clshortfuse/openNR",
+      "description": {
+        "en": "MIT C++20 toolchain that rebuilds a cross-generation DLSS-NR compatibility runtime from a user-provided NVIDIA DLL. It distributes no NVIDIA DLLs, weights or generated binaries.",
+        "zhCN": "MIT C++20 工具链，从用户提供的 NVIDIA DLL 重建跨代 DLSS-NR 兼容运行时。不分发 NVIDIA DLL、权重或生成产物。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/clshortfuse/openNR/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": false,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "Builder code is MIT; its output DLL is an NVIDIA derivative and must not be redistributed.",
+          "zhCN": "构建器代码为 MIT；输出 DLL 是 NVIDIA 衍生物，不得再分发。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/clshortfuse/openNR",
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": [
+          "turing",
+          "ampere",
+          "ada"
+        ],
+        "minDriver": null,
+        "apis": [
+          "dx11",
+          "dx12",
+          "vulkan"
+        ],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Uses a user-supplied base DLL; profiles include compat-fp16-310.9.16.",
+          "zhCN": "使用用户自备基础 DLL；配置包含 compat-fp16-310.9.16。"
+        }
+      },
+      "dependencies": [],
+      "tags": [
+        "runtime-builder",
+        "mit",
+        "user-supplied",
+        "source-only"
+      ],
+      "installPolicy": "metadataOnly",
+      "requirements": [
+        "CUDA toolchain and cuobjdump",
+        "User-supplied authorized NVIDIA DLL",
+        "Local-only output; never redistribute"
+      ]
     }
   ]
 }
