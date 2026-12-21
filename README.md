@@ -3,6 +3,8 @@
 <!-- doc-id: readme -->
 > Language: **English** · [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/RinMoe404/NeuralBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/RinMoe404/NeuralBridge/actions/workflows/ci.yml)
+
 **Agent-native neural rendering infrastructure for NVIDIA DLSS 5, runtime management, model inspection and automated optimization.**
 
 NeuralBridge is an open-source Rust workspace that discovers hardware and games, manages pinned neural-rendering resources and version-isolated Provider adapters, deploys them through audited transactions with full rollback, and exposes every core capability through both a `neuralbridge` CLI and a `dlss5-mcp` MCP server. A GPUI Kit desktop dashboard reads the same Core state.

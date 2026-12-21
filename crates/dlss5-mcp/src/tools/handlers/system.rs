@@ -84,8 +84,13 @@ pub fn i18n_check(
         {
             return Err(NbError::invalid_option("locale", locale));
         }
+        let mut issues = audit_catalogs();
+        if let Some(locale) = &args.locale {
+            let resolved = resolve_locale(locale).unwrap_or_else(|| locale.clone());
+            issues.retain(|issue| issue.locale.eq_ignore_ascii_case(&resolved));
+        }
         Ok(serde_json::to_value(json!({
-            "issues": audit_catalogs(),
+            "issues": issues,
             "fallbackLocale": neuralbridge_core::i18n::FALLBACK_LOCALE,
         }))
         .map_err(|e| NbError::json("serialize i18n audit", e))?)

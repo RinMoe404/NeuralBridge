@@ -3,6 +3,8 @@
 <!-- doc-id: readme -->
 > 语言：**简体中文** · [English](README.md)
 
+[![CI](https://github.com/RinMoe404/NeuralBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/RinMoe404/NeuralBridge/actions/workflows/ci.yml)
+
 **面向 NVIDIA DLSS 5 的 Agent 原生神经渲染基础设施，覆盖运行时管理、模型检查与自动化优化。**
 
 NeuralBridge 是一个开源 Rust workspace：它发现硬件与游戏，管理经固定校验的神经渲染资源与版本隔离的 Provider 适配器，以可审计事务完成部署与完整回滚，并通过 `neuralbridge` CLI 与 `dlss5-mcp` MCP 服务暴露全部核心能力。GPUI Kit 桌面仪表盘读取同一份 Core 状态。
