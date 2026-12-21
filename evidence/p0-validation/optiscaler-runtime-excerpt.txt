@@ -1,0 +1,40 @@
+[16:58:06.263419] [I] StreamlineHooks::streamlineLogCallback [16-58-06][streamline][info][tid:41376][6s:829ms:904us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.common:slEvaluateFeature:0x7ffbe532a0c0
+[16:58:06.263614] [I] StreamlineHooks::streamlineLogCallback [16-58-06][streamline][info][tid:41376][6s:830ms:099us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.pcl:slEvaluateFeature:0x0
+[16:58:06.263701] [I] StreamlineHooks::streamlineLogCallback [16-58-06][streamline][info][tid:41376][6s:830ms:185us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.reflex:slEvaluateFeature:0x0
+[16:58:06.304220] [I] StreamlineHooks::streamlineLogCallback [16-58-06][streamline][info][tid:41376][6s:870ms:701us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.dlss:slEvaluateFeature:0x0
+[16:58:06.304391] [I] StreamlineHooks::streamlineLogCallback [16-58-06][streamline][info][tid:41376][6s:870ms:873us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.dlss_d:slEvaluateFeature:0x0
+[16:58:06.304819] [I] StreamlineHooks::streamlineLogCallback [16-58-06][streamline][info][tid:41376][6s:871ms:304us]pluginManager.cpp:1503[mapPluginCallbacks] Callback sl.dlss_g:slEvaluateFeature:0x0
+[16:58:17.618092] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.626077] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 0.000 ms
+[16:58:17.747748] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.748588] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 122.500 ms
+[16:58:17.762866] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.766843] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 18.271 ms
+[16:58:17.789654] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.791187] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 24.297 ms
+[16:58:17.797970] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.802856] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 11.714 ms
+[16:58:17.805273] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.809477] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 6.622 ms
+[16:58:17.812080] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.813080] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 3.603 ms
+[16:58:17.821036] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.821815] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 8.736 ms
+[16:58:17.823855] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.824501] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 2.688 ms
+[16:58:17.834487] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.835638] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 11.133 ms
+[16:58:17.841274] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.842394] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 6.758 ms
+[16:58:17.844264] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.844942] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 2.551 ms
+[16:58:17.847420] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.848193] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 3.245 ms
+[16:58:17.851007] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.856233] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 8.043 ms
+[16:58:17.858130] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.858924] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 2.692 ms
+[16:58:17.862776] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.863468] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 4.545 ms
+[16:58:17.865070] [T] StreamlineHooks::hkslDLSSGSetOptions DLSSG Modified Mode: eOff
+[16:58:17.870985] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 7.517 ms

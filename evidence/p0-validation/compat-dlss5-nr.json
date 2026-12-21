@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "compat check",
+  "data": {
+    "feature": "dlss5_nr",
+    "status": "unsupported",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "architecture": "ada",
+    "driverVersion": "621.47",
+    "requirements": [
+      "Official support: GeForce RTX 50 Series (Blackwell) and RTX Spark",
+      "Minimum GeForce Game Ready driver 616.64 (September 3, 2026)",
+      "Windows 10 64-bit or Windows 11",
+      "Streamline plugin sl.dlss_nr; DLSS 5 SDK is partner-only",
+      "NVIDIA proprietary license; standalone redistribution is prohibited"
+    ],
+    "reasons": [
+      "official support requires blackwell, detected ada",
+      "NVIDIA states GeForce RTX 40 Series support is planned but no release exists as of 2026-12-21; community-patched runtimes are unofficial, reverse-engineer NVIDIA binaries and are not redistributed by NeuralBridge"
+    ],
+    "evidence": [
+      "https://nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering",
+      "https://techpowerup.com/352223/dlss-5-officially-goes-live-september-3-with-nba-2k27-exclusive-to-rtx-50-series-blackwell-gpus",
+      "https://raw.githubusercontent.com/NVIDIA/DLSS/main/LICENSE.txt"
+    ]
+  },
+  "warnings": []
+}

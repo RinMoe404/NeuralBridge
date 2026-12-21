@@ -1,0 +1,65 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/neuralbridge-core",
+    "crates/neuralbridge-cli",
+    "crates/dlss5-mcp",
+    "crates/neuralbridge-gui",
+    "xtask",
+]
+default-members = [
+    "crates/neuralbridge-core",
+    "crates/neuralbridge-cli",
+    "crates/dlss5-mcp",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+repository = "https://github.com/RinMoe404/NeuralBridge"
+authors = ["RinMoe404"]
+
+[workspace.dependencies]
+anyhow = "1.0.100"
+assert_cmd = "2.0.17"
+chrono = { version = "0.4.42", features = ["serde"] }
+csv = "1.3.1"
+fs2 = "0.4.3"
+goblin = "0.10.2"
+hex = "0.4.3"
+image = { version = "0.25.8", default-features = false, features = ["png", "jpeg"] }
+predicates = "3.1.3"
+reqwest = { version = "0.12.24", default-features = false, features = ["rustls-tls", "stream", "json", "gzip"] }
+rmcp = { version = "3.16.0", default-features = false, features = ["base64", "macros", "server", "transport-io", "schemars"] }
+schemars = "1.0.4"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.145", features = ["preserve_order"] }
+sevenz-rust = "0.6.1"
+sha2 = "0.10.9"
+sys-locale = "0.3.2"
+sysinfo = "0.37.2"
+tempfile = "3.23.0"
+thiserror = "2.0.17"
+tokio = { version = "1.48.0", features = ["macros", "rt-multi-thread", "fs", "sync", "time", "process", "io-util", "signal"] }
+tokio-util = "0.7.17"
+tracing = "0.1.41"
+tracing-appender = "0.2.3"
+tracing-subscriber = { version = "0.3.20", features = ["env-filter", "fmt", "std", "json"] }
+url = { version = "2.5.7", features = ["serde"] }
+uuid = { version = "1.18.1", features = ["v4", "serde"] }
+walkdir = "2.5.0"
+winreg = "0.56.0"
+zip = { version = "6.0.0", default-features = false, features = ["deflate"] }
+
+neuralbridge-core = { path = "crates/neuralbridge-core" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.dev]
+opt-level = 0

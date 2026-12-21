@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "providers health",
+  "data": {
+    "reports": [
+      {
+        "providerId": "presentmon",
+        "version": "2.6.1",
+        "ok": true,
+        "checks": [
+          {
+            "name": "presentmonBinary",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\presentmon\\2.6.1\\resources\\presentmon\\PresentMon-2.6.1-x64.exe"
+          },
+          {
+            "name": "manifest",
+            "ok": true,
+            "detail": "manifest hash matches"
+          }
+        ]
+      },
+      {
+        "providerId": "optiscaler",
+        "version": "0.9.5",
+        "ok": true,
+        "checks": [
+          {
+            "name": "mainLibrary",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler\\0.9.5\\resources\\optiscaler\\OptiScaler.dll"
+          },
+          {
+            "name": "baseConfig",
+            "ok": true,
+            "detail": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler\\0.9.5\\resources\\optiscaler\\OptiScaler.ini"
+          },
+          {
+            "name": "manifest",
+            "ok": true,
+            "detail": "manifest hash matches"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

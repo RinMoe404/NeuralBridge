@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security policy
+    url: https://github.com/RinMoe404/NeuralBridge/blob/main/SECURITY.md
+    about: Report vulnerabilities privately; do not open a public issue.
+  - name: Documentation
+    url: https://github.com/RinMoe404/NeuralBridge/tree/main/docs/en
+    about: Installation, CLI, MCP, Provider development and compatibility.
+  - name: Ecosystem audit
+    url: https://github.com/RinMoe404/NeuralBridge/blob/main/docs/en/ecosystem-audit.md
+    about: Verified DLSS 5 facts, community license risks and redistribution boundaries.

@@ -1,0 +1,57 @@
+name: Feature request
+description: Propose a capability, Provider or integration
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What agent or user workflow is blocked?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the smallest honest, testable implementation.
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Project phase
+      options:
+        - P0/P1 infrastructure
+        - P2 performance/quality
+        - P3 standalone NR/models
+        - P4 LoRA training
+        - P5 engine integration
+        - Documentation/i18n
+    validations:
+      required: true
+  - type: textarea
+    id: licensing
+    attributes:
+      label: Licensing and hardware impact
+      description: Upstream licenses, redistribution rights, GPU requirements and whether proprietary binaries are involved.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and acceptance test
+      description: How will this be verified on real hardware or with a reproducible fixture?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Project rules
+      options:
+        - label: The proposal does not require leaking, patching or redistributing NVIDIA proprietary runtimes.
+          required: true
+        - label: The proposal does not bypass anti-cheat or modify system DLLs.
+          required: true
+        - label: I have read the roadmap and understand unfinished phases are not exposed as fake APIs.
+          required: true

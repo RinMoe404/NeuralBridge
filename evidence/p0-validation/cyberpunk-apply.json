@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "deploy apply",
+  "data": {
+    "deployment": {
+      "transactionId": "a90b8bd5-411a-47ca-8ad5-88395d4bac1c",
+      "gameId": "steam:1091500",
+      "gameName": "Cyberpunk 2077",
+      "gameRoot": "e:\\gaming platforms\\steam\\steamapps/common\\Cyberpunk 2077\\bin\\x64",
+      "providerId": "optiscaler",
+      "providerVersion": "0.9.5",
+      "appliedAt": "2026-12-21T08:57:45.681434500Z",
+      "files": [
+        {
+          "relativePath": "dxgi.dll",
+          "sha256": "e2300905b2b7e6e14c8c4b02c0c555c4582fafc92a2e36e117ce027b7e259d59",
+          "size": 26052912
+        },
+        {
+          "relativePath": "OptiScaler.ini",
+          "sha256": "068212e60a9ca785d24379c28400caff66a7d427f4d39460bfc4dfa7d8a17959",
+          "size": 182
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "1",
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "resources": [
+    {
+      "id": "presentmon",
+      "name": "Intel PresentMon",
+      "kind": "tool",
+      "version": "2.6.1",
+      "providerId": "presentmon",
+      "homepage": "https://github.com/GameTechDev/PresentMon",
+      "description": {
+        "en": "Vendor-neutral frame-time capture for Windows. Used by the perf subsystem to record and analyze real presentation timings.",
+        "zhCN": "面向 Windows 的厂商中立帧时间采集工具，供性能子系统记录与分析真实呈现时序。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/GameTechDev/PresentMon/blob/main/LICENSE.txt",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "MIT permits redistribution with the copyright notice. The standalone console build is used.",
+          "zhCN": "MIT 允许在保留版权声明的前提下再分发。本目录使用独立控制台版本。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/GameTechDev/PresentMon/releases/download/v2.6.1/PresentMon-2.6.1-x64.exe",
+        "sha256": "809c339627136cb618b1c702a330045614d90bed42a9a4c74f0d817d8142845a",
+        "size": 980320,
+        "assetName": "PresentMon-2.6.1-x64.exe",
+        "repository": "https://github.com/GameTechDev/PresentMon",
+        "releaseTag": "v2.6.1"
+      },
+      "compatibility": {
+        "architectures": [],
+        "minDriver": null,
+        "apis": ["dx9", "dx11", "dx12", "vulkan", "opengl"],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "Vendor-neutral ETW tracing. Live capture normally needs administrator rights or Performance Log Users membership.",
+          "zhCN": "基于 ETW 的厂商中立追踪。实时采集通常需要管理员权限或 Performance Log Users 组成员身份。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["benchmark", "etw", "frame-time"],
+      "installPolicy": "download",
+      "requirements": []
+    },
+    {
+      "id": "reshade-setup",
+      "name": "ReShade Setup",
+      "kind": "tool",
+      "version": "6.9.1",
+      "providerId": "reshade",
+      "homepage": "https://reshade.me",
+      "description": {
+        "en": "Generic DirectX/Vulkan/OpenGL injector and add-on host. BSD-3-Clause; the full add-on build is unsigned.",
+        "zhCN": "通用 DirectX/Vulkan/OpenGL 注入器与 add-on 宿主。采用 BSD-3-Clause；完整 add-on 版本未签名。"
+      },
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "name": "BSD 3-Clause License",
+        "url": "https://github.com/crosire/reshade/blob/main/LICENSE.md",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "The BSD license permits redistribution with notices. The upstream project asks users to download from reshade.me rather than mirroring binaries; NeuralBridge downloads from the official site.",
+          "zhCN": "BSD 许可证允许在保留声明的情况下再分发。上游项目请求用户从 reshade.me 下载而非镜像二进制；NeuralBridge 从官方网站下载。"
+        }
+      },
+      "source": {
+        "kind": "url",
+        "url": "https://reshade.me/downloads/ReShade_Setup_6.9.1.exe",
+        "sha256": "383354d97bab8378bcc132e2e214010f7220f45021903108754bc4dac01b8eca",
+        "size": 4171000,
+        "assetName": "ReShade_Setup_6.9.1.exe",
+        "repository": "https://github.com/crosire/reshade",
+        "releaseTag": "v6.9.1"
+      },
+      "compatibility": {
+        "architectures": [],
+        "minDriver": null,
+        "apis": ["dx9", "dx11", "dx12", "vulkan", "opengl"],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "The add-on API requires the unsigned ReShade build with full add-on support. Do not use in anti-cheat protected games.",
+          "zhCN": "add-on API 需要支持完整 add-on 的未签名 ReShade 版本。请勿用于受反作弊保护的游戏。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["injector", "addon-host", "dxgi"],
+      "installPolicy": "download",
+      "requirements": []
+    },
+    {
+      "id": "optiscaler",
+      "name": "OptiScaler",
+      "kind": "tool",
+      "version": "0.9.5",
+      "providerId": "optiscaler",
+      "homepage": "https://github.com/optiscaler/OptiScaler",
+      "description": {
+        "en": "Upscaler and frame-generation middleware for DirectX 11/12 and Vulkan. GPL-3.0; managed as an external tool, never bundled into NeuralBridge.",
+        "zhCN": "面向 DirectX 11/12 与 Vulkan 的超分辨率与帧生成中间件。采用 GPL-3.0；仅作为外部工具管理，绝不打包进 NeuralBridge。"
+      },
+      "license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0",
+        "url": "https://github.com/optiscaler/OptiScaler/blob/master/LICENSE",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "externalTool",
+        "notes": {
+          "en": "GPL-3.0 copyleft. NeuralBridge downloads the upstream archive at install time and never bundles or links it into its own binaries. The upstream README warns against online games with anti-cheat.",
+          "zhCN": "GPL-3.0 传染性许可证。NeuralBridge 仅在安装时下载上游压缩包，绝不将其打包或链接进自身二进制。上游 README 警告不要在带反作弊的在线游戏中使用。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/optiscaler/OptiScaler/releases/download/v0.9.5/Optiscaler_0.9.5-final.20261116.7z",
+        "sha256": "77e3ed76bed04e1fb32bacb5a72799ff172f3da22ed5231c0cf3e84fe6761662",
+        "size": 70418897,
+        "assetName": "Optiscaler_0.9.5-final.20261116.7z",
+        "repository": "https://github.com/optiscaler/OptiScaler",
+        "releaseTag": "v0.9.5"
+      },
+      "compatibility": {
+        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "minDriver": null,
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "DLSS inputs/outputs require an NVIDIA RTX GPU and a game that already exposes an upscaler. Canonical OptiScaler does not provide DLSS 5 NR.",
+          "zhCN": "DLSS 输入/输出需要 NVIDIA RTX GPU，且游戏本身已暴露超分辨率接口。原版 OptiScaler 不提供 DLSS 5 神经渲染。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["upscaler", "frame-generation", "injector"],
+      "installPolicy": "download",
+      "requirements": ["DX11/DX12/Vulkan game with an existing upscaler input"]
+    },
+    {
+      "id": "optiscaler-dlssnr",
+      "name": "OptiScaler DLSS-NR",
+      "kind": "tool",
+      "version": "0.2.0",
+      "providerId": "optiscaler-dlssnr",
+      "homepage": "https://github.com/Dagherbou/OptiScaler_DLSSNR",
+      "description": {
+        "en": "OptiScaler fork that adds a neural-rendering pass around the upscaler. The NVIDIA NR runtime is not included and must be supplied by the user.",
+        "zhCN": "在超分辨率流程之上增加神经渲染通道的 OptiScaler 分支。NVIDIA NR 运行时不在包内，必须由用户自行提供。"
+      },
+      "license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0",
+        "url": "https://github.com/Dagherbou/OptiScaler_DLSSNR/blob/master/LICENSE",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "externalTool",
+        "notes": {
+          "en": "External GPL-3.0 tool. The fork explicitly does not redistribute nvngx_dlssnr.dll. On Ada and older GPUs the only circulating runtimes are unsigned modified derivatives that NeuralBridge will not download or patch.",
+          "zhCN": "外部 GPL-3.0 工具。该分支明确不再分发 nvngx_dlssnr.dll。在 Ada 及更旧 GPU 上，流通的运行时均为未签名修改衍生物，NeuralBridge 不会下载或修补它们。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/Dagherbou/OptiScaler_DLSSNR/releases/download/v0.2.0-dlssnr/OptiScaler-DLSSNR-v0.2.0.zip",
+        "sha256": "8eece7a4d7de6de5917f0c99ac60540b2d77022e7699bba717b0a6d9e1829bce",
+        "size": 130486024,
+        "assetName": "OptiScaler-DLSSNR-v0.2.0.zip",
+        "repository": "https://github.com/Dagherbou/OptiScaler_DLSSNR",
+        "releaseTag": "v0.2.0-dlssnr"
+      },
+      "compatibility": {
+        "architectures": ["blackwell", "ada"],
+        "minDriver": "616.56",
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Blackwell uses the NVIDIA-signed runtime when available. RTX 20/30/40 requires an unsigned cross-generation runtime that is not officially supported and is outside NeuralBridge's automatic download policy.",
+          "zhCN": "Blackwell 在可用时使用 NVIDIA 签名运行时。RTX 20/30/40 需要未签名的跨代运行时，该路径不受官方支持，且不在 NeuralBridge 的自动下载策略范围内。"
+        }
+      },
+      "dependencies": ["optiscaler"],
+      "tags": ["neural-rendering", "dlssnr", "injector"],
+      "installPolicy": "download",
+      "requirements": ["User-supplied nvngx_dlssnr.dll from an authorized source", "NVIDIA RTX GPU", "Offline game only"]
+    },
+    {
+      "id": "dlss5-feeder",
+      "name": "DLSS5 Feeder",
+      "kind": "addon",
+      "version": "2.0.0",
+      "providerId": "dlss5-feeder",
+      "homepage": "https://github.com/jlrouzies-fr/DLSS5-Feeder",
+      "description": {
+        "en": "ReShade add-on that synthesizes a DLAA-style depth and motion contract so games without native DLSS can feed a neural-rendering runtime.",
+        "zhCN": "ReShade add-on，用于合成 DLAA 风格的深度与运动矢量契约，使没有原生 DLSS 的游戏也能向神经渲染运行时提供输入。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/jlrouzies-fr/DLSS5-Feeder/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "MIT code. Requires ReShade and a user-supplied NVIDIA NR runtime. Upstream releases contain a warning about fake malicious builds; only this pinned asset is installed.",
+          "zhCN": "MIT 代码。需要 ReShade 以及用户自行提供的 NVIDIA NR 运行时。上游发行说明包含伪造恶意构建的警告；仅安装此固定校验资产。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/jlrouzies-fr/DLSS5-Feeder/releases/download/v2.0.0/DLSS5-Feeder-2.0.0.zip",
+        "sha256": "fa41fe2c5d3da803688775b802dc373a922daab0e721c8154a17066fcdd62584",
+        "size": 614299,
+        "assetName": "DLSS5-Feeder-2.0.0.zip",
+        "repository": "https://github.com/jlrouzies-fr/DLSS5-Feeder",
+        "releaseTag": "v2.0.0"
+      },
+      "compatibility": {
+        "architectures": ["blackwell", "ada"],
+        "minDriver": "616.56",
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Provides depth/motion only. It performs no neural rendering by itself and cannot make an unsupported GPU official.",
+          "zhCN": "仅提供深度/运动输入。它本身不执行神经渲染，也不能让不受支持的 GPU 变成官方支持。"
+        }
+      },
+      "dependencies": ["reshade-setup"],
+      "tags": ["neural-rendering", "reshade-addon", "depth", "motion-vectors"],
+      "installPolicy": "download",
+      "requirements": ["ReShade with full add-on support", "User-supplied NR runtime", "Offline game only"]
+    },
+    {
+      "id": "renodx-cp2077",
+      "name": "RenoDX for Cyberpunk 2077",
+      "kind": "addon",
+      "version": "snapshot-20261112",
+      "providerId": "renodx",
+      "homepage": "https://github.com/clshortfuse/renodx",
+      "description": {
+        "en": "MIT per-game HDR and shader composition add-on for Cyberpunk 2077, loaded by ReShade. Not a neural renderer.",
+        "zhCN": "面向 Cyberpunk 2077 的 MIT 单游戏 HDR 与着色器合成 add-on，由 ReShade 加载。它不是神经渲染器。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/clshortfuse/renodx/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "RenoDX is MIT. The add-on requires the unsigned ReShade full add-on build.",
+          "zhCN": "RenoDX 采用 MIT。此 add-on 需要未签名的 ReShade 完整 add-on 版本。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/clshortfuse/renodx/releases/download/snapshot/renodx-cp2077.addon64",
+        "sha256": "09083ee4f4f5e5b1320c04a04acd4f277be409ac403c76dbfd527b38d38cde5c",
+        "size": 2879488,
+        "assetName": "renodx-cp2077.addon64",
+        "repository": "https://github.com/clshortfuse/renodx",
+        "releaseTag": "snapshot"
+      },
+      "compatibility": {
+        "architectures": [],
+        "minDriver": null,
+        "apis": ["dx12"],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "HDR tone mapping is vendor-neutral; in-game settings are managed through ReShade.",
+          "zhCN": "HDR 色调映射与厂商无关；游戏内设置通过 ReShade 管理。"
+        }
+      },
+      "dependencies": ["reshade-setup"],
+      "tags": ["reshade-addon", "hdr", "cyberpunk-2077"],
+      "installPolicy": "download",
+      "requirements": ["ReShade with full add-on support"]
+    },
+    {
+      "id": "renodx-dlssfix",
+      "name": "RenoDX DLSSFix",
+      "kind": "addon",
+      "version": "snapshot-20261112",
+      "providerId": "renodx",
+      "homepage": "https://github.com/clshortfuse/renodx",
+      "description": {
+        "en": "MIT ReShade add-on that keeps Streamline and NGX DLSS hooks working when ReShade wraps the device.",
+        "zhCN": "MIT ReShade add-on，在 ReShade 包装设备时保持 Streamline 与 NGX DLSS 钩子正常工作。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/clshortfuse/renodx/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "Hooks sl.interposer.dll and nvngx_dlss.dll entry points; does not bundle NVIDIA binaries.",
+          "zhCN": "钩住 sl.interposer.dll 与 nvngx_dlss.dll 入口点；不打包 NVIDIA 二进制。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/clshortfuse/renodx/releases/download/snapshot/renodx-dlssfix.addon64",
+        "sha256": "8c78eeec6eb75a52a574eada12c25a1782d50c7235330cff4197c8ac8de668a1",
+        "size": 1688576,
+        "assetName": "renodx-dlssfix.addon64",
+        "repository": "https://github.com/clshortfuse/renodx",
+        "releaseTag": "snapshot"
+      },
+      "compatibility": {
+        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "minDriver": null,
+        "apis": ["dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Requires the game's own DLSS/Streamline runtimes. Useful for compatibility, not for adding DLSS 5 NR.",
+          "zhCN": "需要游戏自带的 DLSS/Streamline 运行时。用于兼容性修复，而不是添加 DLSS 5 神经渲染。"
+        }
+      },
+      "dependencies": ["reshade-setup"],
+      "tags": ["reshade-addon", "streamline", "ngx", "compatibility"],
+      "installPolicy": "download",
+      "requirements": ["ReShade with full add-on support", "Game with DLSS or Streamline"]
+    },
+    {
+      "id": "libjxl-tools",
+      "name": "libjxl Quality Tools",
+      "kind": "tool",
+      "version": "0.13.0",
+      "providerId": "libjxl",
+      "homepage": "https://github.com/libjxl/libjxl",
+      "description": {
+        "en": "Windows x64 build of butteraugli_main and ssimulacra2, used for perceptual image-quality comparison.",
+        "zhCN": "Windows x64 版 butteraugli_main 与 ssimulacra2，用于感知画质比较。"
+      },
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "name": "BSD 3-Clause License",
+        "url": "https://github.com/libjxl/libjxl/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": true,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "The official libjxl Windows archive includes the quality metric binaries under BSD-3-Clause.",
+          "zhCN": "官方 libjxl Windows 压缩包包含 BSD-3-Clause 授权的画质指标二进制。"
+        }
+      },
+      "source": {
+        "kind": "githubRelease",
+        "url": "https://github.com/libjxl/libjxl/releases/download/v0.13.0/jxl-x64-windows.zip",
+        "sha256": "61f382a964f4669095cd460f0b588ed8fb55500b33f7a16bc03c6ef7dce689d9",
+        "size": 23641931,
+        "assetName": "jxl-x64-windows.zip",
+        "repository": "https://github.com/libjxl/libjxl",
+        "releaseTag": "v0.13.0"
+      },
+      "compatibility": {
+        "architectures": [],
+        "minDriver": null,
+        "apis": [],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "CPU-side metrics; no GPU requirement.",
+          "zhCN": "CPU 侧指标计算，无 GPU 要求。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["quality", "ssimulacra2", "butteraugli"],
+      "installPolicy": "download",
+      "requirements": []
+    },
+    {
+      "id": "nvidia-dlss-sdk",
+      "name": "NVIDIA DLSS SDK",
+      "kind": "sdk",
+      "version": "310.9.16",
+      "providerId": null,
+      "homepage": "https://github.com/NVIDIA/DLSS",
+      "description": {
+        "en": "Official DLSS 4.5 SDK for Super Resolution, Ray Reconstruction and Frame Generation. Does not contain DLSS 5 NR.",
+        "zhCN": "官方 DLSS 4.5 SDK，包含超分辨率、光线重建与帧生成。不包含 DLSS 5 神经渲染。"
+      },
+      "license": {
+        "spdx": "LicenseRef-NVIDIA-RTX-SDK",
+        "name": "NVIDIA RTX SDKs License",
+        "url": "https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Proprietary. Standalone redistribution is prohibited; binaries may only be shipped embedded in a licensed application. NeuralBridge only catalogs metadata and verifies user-supplied copies.",
+          "zhCN": "专有许可证。禁止独立再分发；二进制只能嵌入获许可的应用程序。NeuralBridge 仅收录元数据并校验用户提供的副本。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/NVIDIA/DLSS",
+        "releaseTag": "v310.9.16"
+      },
+      "compatibility": {
+        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "minDriver": null,
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "DLSS 4.5 Super Resolution runs on RTX 20 Series and newer; Frame Generation requires RTX 40 or newer; Multi Frame Generation requires RTX 50.",
+          "zhCN": "DLSS 4.5 超分辨率支持 RTX 20 系列及以上；帧生成需要 RTX 40 及以上；多帧生成需要 RTX 50。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["sdk", "dlss", "official", "proprietary"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["Accept NVIDIA RTX SDK license", "Use only with an authorized application"]
+    },
+    {
+      "id": "nvidia-streamline-sdk",
+      "name": "NVIDIA Streamline SDK",
+      "kind": "sdk",
+      "version": "2.14.16",
+      "providerId": null,
+      "homepage": "https://github.com/NVIDIA-RTX/Streamline",
+      "description": {
+        "en": "Official interposer framework. Source is MIT, but prebuilt NVIDIA plugins remain under the RTX SDK license. Public package declares kFeatureDLSS_NR without shipping the NR plugin or headers.",
+        "zhCN": "官方 interposer 框架。源码为 MIT，但预编译 NVIDIA 插件仍受 RTX SDK 许可证约束。公开包声明了 kFeatureDLSS_NR，却不包含 NR 插件或头文件。"
+      },
+      "license": {
+        "spdx": "MIT AND LicenseRef-NVIDIA-RTX-SDK",
+        "name": "MIT source plus NVIDIA RTX SDK binaries",
+        "url": "https://github.com/NVIDIA-RTX/Streamline/blob/main/license.txt",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Mixed licensing. The repository source is MIT; signed plugins such as sl.dlss_nr.dll are proprietary and cannot be redistributed by NeuralBridge.",
+          "zhCN": "混合许可证。仓库源码为 MIT；sl.dlss_nr.dll 等签名插件为专有资产，NeuralBridge 不可再分发。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/NVIDIA-RTX/Streamline",
+        "releaseTag": "v2.14.16"
+      },
+      "compatibility": {
+        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "minDriver": null,
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "DLSS 5 NR integration is partner-only; the public SDK does not contain the plugin implementation.",
+          "zhCN": "DLSS 5 神经渲染集成仅面向合作伙伴；公开 SDK 不包含插件实现。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["sdk", "streamline", "official", "proprietary-binaries"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["NVIDIA partner access for DLSS 5 NR"]
+    },
+    {
+      "id": "nvidia-sl-dlss-nr",
+      "name": "NVIDIA sl.dlss_nr Plugin",
+      "kind": "dll",
+      "version": "2.13.0.0",
+      "providerId": null,
+      "homepage": "https://developer.nvidia.com/dlss",
+      "description": {
+        "en": "NVIDIA-signed Streamline neural-rendering plugin observed in circulation. Proprietary; NeuralBridge will not download or patch it.",
+        "zhCN": "流通中可观察到的 NVIDIA 签名 Streamline 神经渲染插件。属于专有资产；NeuralBridge 不会下载或修补它。"
+      },
+      "license": {
+        "spdx": "LicenseRef-NVIDIA-RTX-SDK",
+        "name": "NVIDIA RTX SDKs License",
+        "url": "https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "No public license permits standalone redistribution. The only sanctioned source is an authorized NVIDIA partner SDK. Reverse engineering or bypassing architecture checks is prohibited by the license.",
+          "zhCN": "不存在允许独立再分发的公开许可。唯一合规来源是 NVIDIA 授权的合作伙伴 SDK。许可证禁止逆向工程或绕过架构检查。"
+        }
+      },
+      "source": {
+        "kind": "none",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": null,
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": ["blackwell"],
+        "minDriver": "616.64",
+        "apis": ["dx12"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Official support is RTX 50 Series and RTX Spark only as of 2026-12-21.",
+          "zhCN": "截至 2026-12-21，官方仅支持 RTX 50 系列与 RTX Spark。"
+        }
+      },
+      "dependencies": ["nvidia-streamline-sdk"],
+      "tags": ["neural-rendering", "dlss5", "streamline", "proprietary"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["Authorized NVIDIA partner SDK", "RTX 50 Series or RTX Spark"]
+    },
+    {
+      "id": "community-dlssnr-runtime",
+      "name": "Community nvngx_dlssnr Runtime",
+      "kind": "runtime",
+      "version": "310.8.0",
+      "providerId": null,
+      "homepage": "https://github.com/maanHimself/OpenDLSS-NR",
+      "description": {
+        "en": "Metadata for the community-circulated nvngx_dlssnr.dll. There is no verified NVIDIA-published hash. NeuralBridge only accepts a user-supplied file with an explicit checksum.",
+        "zhCN": "社区流通的 nvngx_dlssnr.dll 元数据。不存在经核实由 NVIDIA 发布的哈希。NeuralBridge 仅接受带有明确校验和的用户自备文件。"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "NVIDIA proprietary runtime; provenance unverified",
+        "url": "https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt",
+        "redistributable": false,
+        "automaticDownload": false,
+        "bundlePolicy": "doNotBundle",
+        "notes": {
+          "en": "Multiple unsigned patched builds circulate with different hashes. They are derivative works of NVIDIA code. NeuralBridge will not fetch, patch, or redistribute them.",
+          "zhCN": "多个未签名修补版本以不同哈希流通，均为 NVIDIA 代码的衍生物。NeuralBridge 不会获取、修补或再分发它们。"
+        }
+      },
+      "source": {
+        "kind": "local",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": null,
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": ["blackwell", "ada", "ampere", "turing"],
+        "minDriver": "616.56",
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Official-signed runtime is Blackwell-only in practice. Ada/Ampere/Turing require an unsigned cross-generation build that is unofficial and legally risky.",
+          "zhCN": "官方签名运行时实际仅适用于 Blackwell。Ada/Ampere/Turing 需要未签名的跨代构建，既非官方支持也存在法律风险。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["neural-rendering", "community", "proprietary", "user-supplied"],
+      "installPolicy": "userSupplied",
+      "requirements": ["User-owned authorized copy", "Explicit SHA-256", "No redistribution"]
+    },
+    {
+      "id": "open-dlss-nr",
+      "name": "OpenDLSS-NR",
+      "kind": "model",
+      "version": "2026-09-21",
+      "providerId": null,
+      "homepage": "https://github.com/maanHimself/OpenDLSS-NR",
+      "description": {
+        "en": "MIT Vulkan reimplementation of the DLSS-NR network. No weights are included; the project requires Ada+ and VK_KHR_cooperative_matrix.",
+        "zhCN": "DLSS-NR 网络的 MIT Vulkan 重实现。不包含权重；需要 Ada 及以上 GPU 与 VK_KHR_cooperative_matrix。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/maanHimself/OpenDLSS-NR/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": false,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "Code only. Model weights must be obtained and used under the user's own rights; NeuralBridge does not ship weights.",
+          "zhCN": "仅代码。模型权重必须由用户在自身权利范围内获取和使用；NeuralBridge 不分发权重。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/maanHimself/OpenDLSS-NR",
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": ["ada", "blackwell"],
+        "minDriver": null,
+        "apis": ["vulkan"],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "Research inference path for offline image/video experiments; not a game injector.",
+          "zhCN": "用于离线图片/视频实验的研究推理路径；不是游戏注入器。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["open-source", "reimplementation", "vulkan", "research"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["Ada or newer GPU", "Vulkan cooperative matrix", "User-supplied weights"]
+    },
+    {
+      "id": "dlssnr-pytorch",
+      "name": "dlssnr-pytorch",
+      "kind": "model",
+      "version": "2026-12-01",
+      "providerId": null,
+      "homepage": "https://github.com/mauri870/dlssnr-pytorch",
+      "description": {
+        "en": "MIT PyTorch reimplementation with weight extraction and inference CLIs. Ships no weights; the user must supply an authorized nvngx_dlssnr.dll for extraction.",
+        "zhCN": "MIT PyTorch 重实现，提供权重提取与推理 CLI。不分发权重；用户必须提供获授权的 nvngx_dlssnr.dll 才能提取。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/mauri870/dlssnr-pytorch/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": false,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "Code is MIT. Extracted weights remain NVIDIA-derived and are not redistributed by NeuralBridge.",
+          "zhCN": "代码为 MIT。提取出的权重仍属 NVIDIA 衍生物，NeuralBridge 不再分发。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/mauri870/dlssnr-pytorch",
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": ["ada", "blackwell", "ampere"],
+        "minDriver": null,
+        "apis": [],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "Inference and weight extraction research. Not a runtime for game injection and not a LoRA trainer.",
+          "zhCN": "推理与权重提取研究。不是游戏注入运行时，也不是 LoRA 训练器。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["open-source", "pytorch", "research", "weight-extraction"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["Python 3", "User-owned NVIDIA runtime for weight extraction"]
+    },
+    {
+      "id": "three-dlss-nr",
+      "name": "three-dlss-nr",
+      "kind": "model",
+      "version": "2026-10-05",
+      "providerId": null,
+      "homepage": "https://github.com/bhouston/three-dlss-nr",
+      "description": {
+        "en": "MIT three.js WebGPU/TSL port of OpenDLSS-NR. Synthetic weights only; not an upscaler; not real-time on current hardware.",
+        "zhCN": "OpenDLSS-NR 的 MIT three.js WebGPU/TSL 移植。仅含合成权重；不是超分器；在当前硬件上并非实时。"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License",
+        "url": "https://github.com/bhouston/three-dlss-nr/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": false,
+        "bundlePolicy": "bundled",
+        "notes": {
+          "en": "No NVIDIA weights are included or downloaded. The npm package is not published; use the source repository.",
+          "zhCN": "不包含也不下载 NVIDIA 权重。npm 包未发布；请使用源码仓库。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/bhouston/three-dlss-nr",
+        "releaseTag": null
+      },
+      "compatibility": {
+        "architectures": [],
+        "minDriver": null,
+        "apis": ["webgpu"],
+        "requiresNvidiaRuntime": false,
+        "notes": {
+          "en": "Browser research path. The demo requires WebGPU and a 1280x720 internal cap.",
+          "zhCN": "浏览器研究路径。演示需要 WebGPU，内部分辨率上限为 1280x720。"
+        }
+      },
+      "dependencies": [],
+      "tags": ["threejs", "webgpu", "research", "synthetic-weights"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["three.js r180+", "WebGPU"]
+    },
+    {
+      "id": "optiscaler-f5",
+      "name": "OptiScaler F5 DLSS-NR Multipass",
+      "kind": "tool",
+      "version": "0.1.43",
+      "providerId": "optiscaler-f5",
+      "homepage": "https://github.com/janblade/OptiScaler-F5-DLSSNR-Multipass",
+      "description": {
+        "en": "GPL-3.0 OptiScaler fork with multipass NR and optional private kernels/weights of unverified provenance. NeuralBridge refuses automatic download.",
+        "zhCN": "GPL-3.0 OptiScaler 分支，提供多 pass 神经渲染以及来源未经核实的可选内核/权重。NeuralBridge 拒绝自动下载。"
+      },
+      "license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0",
+        "url": "https://github.com/janblade/OptiScaler-F5-DLSSNR-Multipass/blob/main/LICENSE",
+        "redistributable": true,
+        "automaticDownload": false,
+        "bundlePolicy": "externalTool",
+        "notes": {
+          "en": "Optional weights and INT8 kernels have undocumented provenance. Only the user can decide whether to install them and under which rights.",
+          "zhCN": "可选权重与 INT8 内核来源未记录。只能由用户自行决定是否安装以及在何种权利下使用。"
+        }
+      },
+      "source": {
+        "kind": "repository",
+        "url": null,
+        "sha256": null,
+        "size": null,
+        "assetName": null,
+        "repository": "https://github.com/janblade/OptiScaler-F5-DLSSNR-Multipass",
+        "releaseTag": "v0.1.43"
+      },
+      "compatibility": {
+        "architectures": ["turing", "ampere", "ada", "blackwell"],
+        "minDriver": "616.56",
+        "apis": ["dx11", "dx12", "vulkan"],
+        "requiresNvidiaRuntime": true,
+        "notes": {
+          "en": "Requires an NR runtime; cross-generation builds are unsigned and unofficial.",
+          "zhCN": "需要 NR 运行时；跨代构建未签名且非官方。"
+        }
+      },
+      "dependencies": ["optiscaler"],
+      "tags": ["neural-rendering", "multipass", "unverified-weights"],
+      "installPolicy": "metadataOnly",
+      "requirements": ["Manual license review", "User-supplied runtime and weights"]
+    }
+  ]
+}

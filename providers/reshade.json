@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1",
+  "id": "reshade",
+  "name": "ReShade",
+  "version": "6.9.1",
+  "kind": "addonHost",
+  "homepage": "https://reshade.me",
+  "description": {
+    "en": "Add-on host and generic injector. Installed as a pinned setup executable; game deployment is intentionally not claimed by this provider.",
+    "zhCN": "Add-on 宿主与通用注入器。以固定校验的安装器形式安装；此 Provider 不声明游戏部署能力。"
+  },
+  "license": {
+    "spdx": "BSD-3-Clause",
+    "url": "https://github.com/crosire/reshade/blob/main/LICENSE.md",
+    "bundlePolicy": "bundled",
+    "notes": {
+      "en": "BSD-3-Clause. The full add-on build is unsigned and anti-cheat sensitive.",
+      "zhCN": "BSD-3-Clause。完整 add-on 版本未签名，且对反作弊敏感。"
+    }
+  },
+  "capabilities": ["install", "health"],
+  "supportedApis": ["dx9", "dx11", "dx12", "vulkan", "opengl"],
+  "supportedArchitectures": [],
+  "requiresNvidiaRuntime": false,
+  "resources": [
+    {
+      "id": "reshade-setup",
+      "version": "6.9.1"
+    }
+  ],
+  "notes": {
+    "en": "ReShade add-ons such as RenoDX and DLSS5 Feeder are catalog resources, but this provider does not install them into games.",
+    "zhCN": "RenoDX 与 DLSS5 Feeder 等 ReShade add-on 属于资源目录，但此 Provider 不会将其安装进游戏。"
+  }
+}

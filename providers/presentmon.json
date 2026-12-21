@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1",
+  "id": "presentmon",
+  "name": "Intel PresentMon",
+  "version": "2.6.1",
+  "kind": "tool",
+  "homepage": "https://github.com/GameTechDev/PresentMon",
+  "description": {
+    "en": "Frame-time capture and analysis tool. Provides the measurement layer for performance validation.",
+    "zhCN": "帧时间采集与分析工具，为性能验证提供测量层。"
+  },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/GameTechDev/PresentMon/blob/main/LICENSE.txt",
+    "bundlePolicy": "bundled",
+    "notes": {
+      "en": "MIT permits redistribution with notices. NeuralBridge installs the pinned upstream console build.",
+      "zhCN": "MIT 允许在保留声明的前提下再分发。NeuralBridge 安装经固定校验的上游控制台版本。"
+    }
+  },
+  "capabilities": ["install", "health", "benchmark"],
+  "supportedApis": [],
+  "supportedArchitectures": [],
+  "requiresNvidiaRuntime": false,
+  "resources": [
+    {
+      "id": "presentmon",
+      "version": "2.6.1"
+    }
+  ],
+  "notes": {
+    "en": "Not a game injector. Live ETW capture usually requires administrator rights.",
+    "zhCN": "不是游戏注入器。实时 ETW 采集通常需要管理员权限。"
+  }
+}

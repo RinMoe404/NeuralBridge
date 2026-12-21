@@ -1,0 +1,38 @@
+[package]
+name = "neuralbridge-core"
+description = "Core services for NeuralBridge: hardware, games, resources, providers, transactions and deployment."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+chrono.workspace = true
+csv.workspace = true
+fs2.workspace = true
+goblin.workspace = true
+hex.workspace = true
+image.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sevenz-rust.workspace = true
+sha2.workspace = true
+sys-locale.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+uuid.workspace = true
+walkdir.workspace = true
+winreg.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

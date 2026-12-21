@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "providers": [
+    {
+      "id": "presentmon",
+      "name": "Intel PresentMon",
+      "version": "2.6.1",
+      "installDir": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\presentmon\\2.6.1",
+      "installedAt": "2026-12-21T08:36:38.091394200Z",
+      "manifestSha256": "be28236fe3228360d88303f0484ed03da822bc0fff07182d3a5163eb119567c6",
+      "resources": [
+        {
+          "id": "presentmon",
+          "version": "2.6.1"
+        }
+      ]
+    },
+    {
+      "id": "optiscaler",
+      "name": "OptiScaler",
+      "version": "0.9.5",
+      "installDir": "C:\\Users\\LingMoe404\\AppData\\Local\\NeuralBridge\\provider-installs\\optiscaler\\0.9.5",
+      "installedAt": "2026-12-21T08:53:54.894523400Z",
+      "manifestSha256": "9ab186a913906154daa7811c2f9bbc753441b363c32ab58917d90d9fe92f7453",
+      "resources": [
+        {
+          "id": "optiscaler",
+          "version": "0.9.5"
+        }
+      ]
+    }
+  ]
+}

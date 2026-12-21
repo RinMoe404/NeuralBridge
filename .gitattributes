@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.exe binary
+*.dll binary
+*.7z binary
+*.zip binary
+Cargo.lock text merge=union

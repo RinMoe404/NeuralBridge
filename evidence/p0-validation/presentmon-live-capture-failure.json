@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "ok": false,
+  "command": "perf capture",
+  "warnings": [],
+  "error": {
+    "code": "io_failure",
+    "messageKey": "error.io_failure",
+    "message": "I/O 失败：PresentMon failed: warning: --no_console_stats added because stdout does not support statistics reporting.\r\nwarning: PresentMon requires elevated privilege in order to query processes that are\r\n         short-running or started on another account.  Without it, those processes will\r\n         be listed as '<unknown>' and they can't be targeted by --process_name nor trigger\r\n         --terminate_on_proc_exit.\r\nerror: failed to start trace session: access denied.\r\n       PresentMon requires either administrative privileges or to be run by a user in the\r\n       \"Performance Log Users\" user group.  View the readme for more details.",
+    "details": {
+      "stderr": "warning: --no_console_stats added because stdout does not support statistics reporting.\r\nwarning: PresentMon requires elevated privilege in order to query processes that are\r\n         short-running or started on another account.  Without it, those processes will\r\n         be listed as '<unknown>' and they can't be targeted by --process_name nor trigger\r\n         --terminate_on_proc_exit.\r\nerror: failed to start trace session: access denied.\r\n       PresentMon requires either administrative privileges or to be run by a user in the\r\n       \"Performance Log Users\" user group.  View the readme for more details."
+    }
+  }
+}

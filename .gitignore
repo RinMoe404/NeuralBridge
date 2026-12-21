@@ -1,0 +1,11 @@
+target/
+**/target/
+data/
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+dist/
+*.pdb
+*.ilk

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1",
+  "ok": true,
+  "command": "perf analyze",
+  "data": {
+    "source": "target/cyberpunk-optiscaler-frametimes.csv",
+    "frames": 9800,
+    "durationMs": 51517.79100000017,
+    "avgFps": 190.22554752007838,
+    "avgFrameTimeMs": 5.2569174489796096,
+    "minFps": 1.0862775982402302,
+    "maxFps": 1152.073732718894,
+    "p1LowFps": 114.63945890175397,
+    "p01LowFps": 11.591783743682477,
+    "gpuTimeMs": null
+  },
+  "warnings": []
+}

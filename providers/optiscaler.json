@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1",
+  "id": "optiscaler",
+  "name": "OptiScaler",
+  "version": "0.9.5",
+  "kind": "injector",
+  "homepage": "https://github.com/optiscaler/OptiScaler",
+  "description": {
+    "en": "Upscaler and frame-generation middleware deployed as a proxy DLL. GPL-3.0 external tool; never bundled with NeuralBridge.",
+    "zhCN": "以代理 DLL 方式部署的超分辨率与帧生成中间件。GPL-3.0 外部工具，绝不与 NeuralBridge 打包。"
+  },
+  "license": {
+    "spdx": "GPL-3.0",
+    "url": "https://github.com/optiscaler/OptiScaler/blob/master/LICENSE",
+    "bundlePolicy": "externalTool",
+    "notes": {
+      "en": "NeuralBridge downloads the upstream archive at install time and treats it as a separate program. Deployment requires user configuration and is intended for offline single-player games only.",
+      "zhCN": "NeuralBridge 在安装时下载上游压缩包，并将其视为独立程序。部署需要用户配置，且仅适用于离线单人游戏。"
+    }
+  },
+  "capabilities": ["install", "deploy", "health", "diagnose", "rollback"],
+  "supportedApis": ["dx11", "dx12", "vulkan"],
+  "supportedArchitectures": ["turing", "ampere", "ada", "blackwell"],
+  "requiresNvidiaRuntime": false,
+  "resources": [
+    {
+      "id": "optiscaler",
+      "version": "0.9.5"
+    }
+  ],
+  "notes": {
+    "en": "Canonical OptiScaler does not provide DLSS 5 Neural Rendering. It can redirect existing DLSS/FSR/XeSS inputs and manage frame generation. Do not use in anti-cheat protected games.",
+    "zhCN": "原版 OptiScaler 不提供 DLSS 5 神经渲染。它可以重定向现有的 DLSS/FSR/XeSS 输入并管理帧生成。请勿用于受反作弊保护的游戏。"
+  }
+}
