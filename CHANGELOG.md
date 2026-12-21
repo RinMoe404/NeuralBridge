@@ -5,6 +5,13 @@
 
 All notable changes are documented here. Versions use Semantic Versioning.
 
+## [0.1.1] - 2026-12-21
+
+### Fixed
+
+- Jobs started from the MCP server now launch the sibling `neuralbridge.exe` worker instead of accidentally starting another MCP server. `NEURALBRIDGE_WORKER` provides an explicit override for custom layouts.
+- MCP `i18n_check` now applies the requested locale filter.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added

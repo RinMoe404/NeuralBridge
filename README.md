@@ -21,7 +21,7 @@ Therefore, on the validation machine (RTX 4090 D, Ada, SM 8.9):
 - Community-patched Ada runtimes exist, but they are unsigned derivatives of NVIDIA binaries. NeuralBridge will not download, patch or redistribute them.
 - The real game loop below was validated with DLSS 4.5 Super Resolution, Ray Reconstruction and Frame Generation through an injected OptiScaler runtime — genuine neural rendering on Ada, explicitly not DLSS 5 NR.
 
-## What works today (v0.1.0)
+## What works today (v0.1.1)
 
 | Phase | Capability | Status |
 |---|---|---|

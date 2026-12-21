@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
 use serde_json::Value;
@@ -22,8 +23,7 @@ impl JobManager {
         let store = crate::jobs::JobStore::new(self.paths.clone());
         let record = store.create(kind, params)?;
 
-        let exe =
-            std::env::current_exe().map_err(|e| NbError::io("resolve current executable", e))?;
+        let exe = worker_executable()?;
         let log_path = store.log_path(&record.id);
         let log = std::fs::File::create(&log_path)
             .map_err(|e| NbError::io(format!("create {}", log_path.display()), e))?;
@@ -81,4 +81,46 @@ impl JobManager {
     pub fn cancel(&self, id: &str) -> Result<JobRecord> {
         crate::jobs::JobStore::new(self.paths.clone()).request_cancel(id)
     }
+}
+
+/// The job worker is implemented by the CLI binary. When a job is started from
+/// `dlss5-mcp.exe`, the sibling `neuralbridge.exe` is used; an explicit override
+/// is available for custom install layouts.
+fn worker_executable() -> Result<PathBuf> {
+    if let Ok(value) = std::env::var("NEURALBRIDGE_WORKER") {
+        let path = PathBuf::from(value);
+        if path.is_file() {
+            return Ok(path);
+        }
+    }
+
+    let current =
+        std::env::current_exe().map_err(|e| NbError::io("resolve current executable", e))?;
+    let stem = current
+        .file_stem()
+        .and_then(|stem| stem.to_str())
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if stem == "neuralbridge" {
+        return Ok(current);
+    }
+
+    let directory = current
+        .parent()
+        .ok_or_else(|| NbError::new(codes::TOOL_MISSING, "executable has no parent directory"))?;
+    for name in ["neuralbridge.exe", "neuralbridge"] {
+        let candidate = directory.join(name);
+        if candidate.is_file() {
+            return Ok(candidate);
+        }
+    }
+    Err(NbError::new(
+        codes::TOOL_MISSING,
+        "neuralbridge worker executable was not found next to the current binary",
+    )
+    .with_detail("tool", "neuralbridge.exe")
+    .with_detail(
+        "hint",
+        "place neuralbridge.exe next to dlss5-mcp.exe or set NEURALBRIDGE_WORKER",
+    ))
 }
